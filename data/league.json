@@ -98,20 +98,20 @@
   "players": [
    {
     "pid": "p1",
-    "team": null
+    "team": "Jagiellonia Białystok"
    },
    {
     "pid": "p2",
-    "team": null
+    "team": "Sturm Graz"
    },
    {
     "pid": "p4",
-    "team": null
+    "team": "Sabah"
    }
   ],
   "matches": [],
   "startedAt": null
  },
  "archive": [],
- "updatedAt": "2026-12-19T22:20:47.593Z"
+ "updatedAt": "2026-12-19T22:20:59.866Z"
 }
