@@ -13,6 +13,7 @@
 :root {
   --bg: #050d24; --surface: #0c1a45; --surface2: #122766; --fg: #eef3ff; --muted: #9db0dc; --line: #223468;
   --accent: #7fd7ff; --accent-fg: #04102e; --silver: #cfd8ee; --gold: #f2d27a; --warn: #ff9a85; --ok: #8fe3b0; --field: #061236;
+  --red: #ff5c5c; --yellow: #f5d33b;
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
@@ -64,6 +65,24 @@ td.pts { font: 700 24px var(--display); color: #fff; }
 .round h3 { margin: 0; font: 700 19px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--silver); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .round h3 span { font: 500 13px var(--text); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .match { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.mwrap { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 10px; }
+.mwrap .match { border-top: 0; padding: 0; align-items: start; }
+.ban { color: var(--red); font-size: 13px; font-weight: 600; margin-top: 4px; line-height: 1.35; }
+.evbox { display: grid; gap: 8px; }
+.evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ev { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
+.ev > span { min-width: 0; overflow-wrap: anywhere; }
+.evt { color: var(--muted); }
+.ic { width: 12px; height: 16px; border-radius: 2px; flex: none; }
+.ic.yellow { background: var(--yellow); }
+.ic.red { background: var(--red); }
+.ic.injury { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: var(--red); border: 1.5px solid var(--red); font: 700 14px/1 var(--text); }
+button.x { min-height: 32px; padding: 0 8px; margin-left: auto; background: transparent; border: 0; color: var(--muted); font: 400 22px/1 var(--text); letter-spacing: 0; }
+select { width: 100%; height: 42px; font: 500 15px var(--text); background: var(--field); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; }
+select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.evform { display: grid; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; }
+.evsides { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.evsides .check input { width: 20px; height: 20px; }
 .side { min-width: 0; overflow-wrap: anywhere; }
 .side.away { text-align: right; }
 .score { display: flex; align-items: center; gap: 6px; }
@@ -293,6 +312,7 @@ function vMaclar() {
   const out = [h("label", { class: "toggle" },
     h("input", { type: "checkbox", id: "onlyopen", checked: onlyOpen, onchange: (e) => { onlyOpen = e.target.checked; render(true); } }),
     "Sadece oynanmamış maçları göster")];
+  const susp = suspensions(t);
   const byRound = new Map();
   for (const m of t.matches) { if (!byRound.has(m.round)) byRound.set(m.round, []); byRound.get(m.round).push(m); }
   for (const [round, list] of [...byRound.entries()].sort((a, b) => a[0] - b[0])) {
@@ -312,15 +332,116 @@ function vMaclar() {
           const box = (v) => h("div", { class: "box" + (isNum(v) ? "" : " blank") }, isNum(v) ? v : "–");
           mid = [box(m.hg), h("b", null, "-"), box(m.ag)];
         }
-        return h("div", { class: "match" },
-          h("div", { class: "side" }, h("div", { class: "nm" }, teamOf(t, m.home) || person(m.home)), h("div", { class: "tm" }, person(m.home))),
-          h("div", { class: "score" }, mid),
-          h("div", { class: "side away" }, h("div", { class: "nm" }, teamOf(t, m.away) || person(m.away)), h("div", { class: "tm" }, person(m.away))));
+        const bans = susp.get(m.id) || { home: [], away: [] };
+        return h("div", { class: "mwrap" },
+          h("div", { class: "match" },
+            h("div", { class: "side" }, h("div", { class: "nm" }, teamOf(t, m.home) || person(m.home)), h("div", { class: "tm" }, person(m.home)), banList(bans.home)),
+            h("div", { class: "score" }, mid),
+            h("div", { class: "side away" }, h("div", { class: "nm" }, teamOf(t, m.away) || person(m.away)), h("div", { class: "tm" }, person(m.away)), banList(bans.away))),
+          eventsBlock(t, m));
       })));
   }
   if (out.length === 1) out.push(h("div", { class: "panel empty" }, "Tüm maçlar oynandı."));
   return h("div", { class: "stack" }, out);
 }
+/* ---------- maç olayları ve cezalar ---------- */
+const EV = { injury: "Sakatlık", yellow: "Sarı kart", red: "Kırmızı kart" };
+const ui = {};
+const norm = (s) => String(s || "").trim().toLocaleLowerCase("tr");
+/* Her takım için maçları hafta sırasıyla gezer; sakatlık, kırmızı kart ve
+   her ikinci sarı kart, o takımın bir sonraki maçında oynayamama demektir. */
+function suspensions(t) {
+  const res = new Map(t.matches.map((m) => [m.id, { home: [], away: [] }]));
+  for (const p of t.players) {
+    const ms = t.matches.filter((m) => m.home === p.pid || m.away === p.pid).sort((a, b) => a.round - b.round);
+    const yel = new Map();
+    let carry = [];
+    for (const m of ms) {
+      const side = m.home === p.pid ? "home" : "away";
+      res.get(m.id)[side] = carry;
+      const next = new Map();
+      const ban = (name, why) => {
+        const k = norm(name);
+        if (!next.has(k)) next.set(k, { name: name.trim(), why: [] });
+        const b = next.get(k); if (!b.why.includes(why)) b.why.push(why);
+      };
+      for (const e of (m.events || [])) {
+        if (e.side !== side || !e.player) continue;
+        if (e.type === "injury") ban(e.player, "sakat");
+        else if (e.type === "red") ban(e.player, "kırmızı kart");
+        else if (e.type === "yellow") {
+          const k = norm(e.player), y = yel.get(k) || { n: 0, name: e.player.trim() };
+          y.n++; yel.set(k, y);
+          if (y.n % 2 === 0) ban(y.name, "2 sarı kart");
+        }
+      }
+      carry = [...next.values()];
+    }
+  }
+  return res;
+}
+function banList(list) {
+  if (!list || !list.length) return null;
+  return h("div", { class: "ban" }, "Oynayamaz:", list.map((b) => h("div", null, b.name + " (" + b.why.join(", ") + ")")));
+}
+function evIcon(type) {
+  return type === "injury" ? h("span", { class: "ic injury", "aria-label": "Sakatlık" }, "+") : h("span", { class: "ic " + type, "aria-label": EV[type] });
+}
+function eventsBlock(t, m) {
+  const evs = m.events || [];
+  const kids = [];
+  if (evs.length) {
+    kids.push(h("ul", { class: "evs" }, evs.map((e, i) => h("li", { class: "ev" },
+      evIcon(e.type),
+      h("span", null, h("span", null, e.player), h("span", { class: "evt" }, " · " + (teamOf(t, e.side === "home" ? m.home : m.away) || person(e.side === "home" ? m.home : m.away)))),
+      isAdmin() ? h("button", { class: "x", type: "button", "aria-label": "Sil: " + e.player, onclick: () => removeEvent(m.id, i, e) }, "×") : null))));
+  }
+  if (isAdmin()) {
+    const f = ui[m.id] || {};
+    kids.push(h("select", { id: "evtype-" + m.id, "aria-label": "Maç olayı ekle", onchange: (e) => {
+      const v = e.target.value;
+      if (v) ui[m.id] = Object.assign({ side: "home", name: "" }, ui[m.id], { type: v }); else delete ui[m.id];
+      render(true);
+      if (v) { const inp = document.getElementById("evname-" + m.id); if (inp) inp.focus(); }
+    } },
+      h("option", { value: "" }, "Olay ekle…"),
+      Object.keys(EV).map((k) => h("option", { value: k, selected: f.type === k }, EV[k]))));
+    if (f.type) kids.push(eventForm(t, m, f));
+  }
+  return kids.length ? h("div", { class: "evbox" }, kids) : null;
+}
+function eventForm(t, m, f) {
+  const radio = (s, pid) => h("label", { class: "check" },
+    h("input", { type: "radio", name: "evside-" + m.id, id: "evside-" + s + "-" + m.id, checked: f.side === s, onchange: () => { ui[m.id].side = s; } }),
+    teamOf(t, pid) || person(pid));
+  const name = h("input", { class: "t", id: "evname-" + m.id, maxlength: "40", placeholder: "Futbolcu adı", autocomplete: "off", autocapitalize: "words", value: f.name || "", oninput: (e) => { ui[m.id].name = e.target.value; } });
+  return h("form", { class: "evform", onsubmit: (e) => { e.preventDefault(); addEvent(m.id); } },
+    h("div", { class: "evsides" }, radio("home", m.home), radio("away", m.away)),
+    name,
+    h("div", { class: "inline" },
+      h("button", { class: "primary", type: "submit" }, EV[f.type] + " kaydet"),
+      h("button", { type: "button", onclick: () => { delete ui[m.id]; render(true); } }, "Vazgeç")));
+}
+async function addEvent(id) {
+  const f = ui[id]; if (!f) return;
+  const player = (f.name || "").trim().replace(/\s+/g, " ").slice(0, 40);
+  if (!player) { say("Futbolcu adını yaz.", "err"); return; }
+  const side = f.side === "away" ? "away" : "home", type = f.type;
+  const ok = await commit((d) => {
+    const m = d.current && d.current.matches.find((x) => x.id === id); if (!m) return false;
+    (m.events = m.events || []).push({ side, type, player });
+  }, EV[type] + ": " + player);
+  if (ok) { delete ui[id]; render(true); }
+}
+async function removeEvent(id, i, e) {
+  await commit((d) => {
+    const m = d.current && d.current.matches.find((x) => x.id === id);
+    const cur = m && (m.events || [])[i];
+    if (!cur || cur.player !== e.player || cur.type !== e.type || cur.side !== e.side) { say("Olay bulunamadı, sayfayı yenile.", "err"); return false; }
+    m.events.splice(i, 1);
+  }, EV[e.type] + " silindi: " + e.player);
+}
+
 function vGecmis() {
   const arch = D.archive || [];
   if (!arch.length) return h("div", { class: "panel empty" }, "Henüz tamamlanmış turnuva yok. İlk turnuva bitince burada tarihleriyle birlikte görünecek.");
