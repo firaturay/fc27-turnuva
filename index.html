@@ -349,17 +349,32 @@ function vGecmis() {
         h("td", null, r.gf + ":" + r.ga), h("td", null, (r.gf - r.ga > 0 ? "+" : "") + (r.gf - r.ga)),
         h("td", { class: "pts" }, r.pts), h("td", null, r.o ? (r.pts / r.o).toFixed(2).replace(".", ",") : "–")))))),
     champTeams.size ? h("p", { class: "hint" }, "Şampiyon takımlar: " + [...champTeams.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => k + (v > 1 ? " (" + v + ")" : "")).join(", ")) : null,
-    h("p", { class: "hint" }, "Yalnızca tamamlanan turnuvalar sayılır. P/M maç başına puan, sıralama önce şampiyonluk sayısına göre."));
+    h("p", { class: "hint" }, "Yalnızca tamamlanan turnuvalar sayılır. P/M maç başına puan, sıralama önce şampiyonluk sayısına göre." + (isAdmin() ? " Bir turnuvayı silmek için aşağıdan aç." : "")));
   /* turnuva listesi */
   const list = [...arch].reverse().map((t) => {
     const st = standings(t.players, t.matches), w = st[0];
     const n = t.matches.filter(played).length;
-    return h("details", { class: "panel" },
+    const key = "del:" + t.id + ":" + t.endedAt;
+    let del = null;
+    if (isAdmin()) {
+      del = confirm === key
+        ? h("div", { class: "stack" },
+            h("p", { class: "hint" }, t.name + " ve tüm skorları kalıcı olarak silinecek. Tüm zamanlar istatistikleri de buna göre yeniden hesaplanır."),
+            h("button", { class: "danger", type: "button", onclick: () => { confirm = ""; commit((d) => {
+              const before = (d.archive || []).length;
+              d.archive = (d.archive || []).filter((x) => !(x.id === t.id && x.endedAt === t.endedAt));
+              if (d.archive.length === before) { say("Turnuva bulunamadı, sayfayı yenile.", "err"); return false; }
+            }, "Turnuva silindi: " + t.name + " (" + fdate(t.startedAt) + ")"); } }, "Evet, kalıcı olarak sil"),
+            h("button", { type: "button", onclick: () => { confirm = ""; render(true); } }, "Vazgeç"))
+        : h("button", { class: "danger", type: "button", onclick: () => { confirm = key; render(true); } }, "Bu turnuvayı sil");
+    }
+    return h("details", { class: "panel", open: confirm === key },
       h("summary", null, t.name),
       h("div", { class: "champ" }, h("div", { class: "cup", "aria-hidden": "true" }, "1"),
         h("div", null, h("div", { class: "nm gold" }, (w && w.team) || "—"), h("div", { class: "tm" }, "Şampiyon: " + (w ? person(w.pid) : "—")))),
       h("div", { class: "meta" }, "Başlangıç: " + fdate(t.startedAt), h("br"), "Bitiş: " + fdate(t.endedAt), h("br"), n + " / " + t.matches.length + " maç oynandı"),
-      standingsTable(t.players, t.matches));
+      standingsTable(t.players, t.matches),
+      del);
   });
   return h("div", { class: "stack" }, allTime, list);
 }
