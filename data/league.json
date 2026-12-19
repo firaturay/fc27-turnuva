@@ -1,1 +1,117 @@
-{"schema":1,"pool":["AEK Athens","Arsenal","Aston Villa","Atlético Madrid","FC Barcelona","Bayern Münih","Bodø/Glimt","Borussia Dortmund","Club Brugge","Como","Fenerbahçe","Feyenoord","Galatasaray","Inter","LASK","RB Leipzig","Lens","Lille","Liverpool","Manchester City","Manchester United","Napoli","PSG","Porto","PSV","Real Betis","Real Madrid","Roma","Sabah","Shakhtar Donetsk","Slavia Prag","Slovan Bratislava","Sporting CP","Stuttgart","Viking","Villarreal","Bayer Leverkusen","Benfica","Juventus","AC Milan","Lyon","AZ Alkmaar","Olympiacos","Real Sociedad","Marseille","Ferencváros","Viktoria Plzeň","Union Saint-Gilloise","Dinamo Zagreb","Red Bull Salzburg","Celtic","Sparta Prag","Rennes","Anderlecht","Sturm Graz","Lech Poznań","Crystal Palace","Bournemouth","Sunderland","Celje","Jagiellonia Białystok","Omonia","Celta Vigo","Hoffenheim","Beşiktaş","Torreense","Hapoel Be'er Sheva","NEC Nijmegen","OFI","Lillestrøm","Levski Sofya","Ararat-Armenia"],"people":[{"id":"p1","name":"Fırat"},{"id":"p2","name":"Afşin"},{"id":"p3","name":"Saltuk"},{"id":"p4","name":"Onur"}],"current":{"id":"t1","name":"Turnuva 1","players":[{"pid":"p1","team":null},{"pid":"p2","team":null},{"pid":"p3","team":null},{"pid":"p4","team":null}],"matches":[],"startedAt":null},"archive":[]}
+{
+ "schema": 1,
+ "pool": [
+  "AEK Athens",
+  "Arsenal",
+  "Aston Villa",
+  "Atlético Madrid",
+  "FC Barcelona",
+  "Bayern Münih",
+  "Bodø/Glimt",
+  "Borussia Dortmund",
+  "Club Brugge",
+  "Como",
+  "Fenerbahçe",
+  "Feyenoord",
+  "Galatasaray",
+  "Inter",
+  "LASK",
+  "RB Leipzig",
+  "Lens",
+  "Lille",
+  "Liverpool",
+  "Manchester City",
+  "Manchester United",
+  "Napoli",
+  "PSG",
+  "Porto",
+  "PSV",
+  "Real Betis",
+  "Real Madrid",
+  "Roma",
+  "Sabah",
+  "Shakhtar Donetsk",
+  "Slavia Prag",
+  "Slovan Bratislava",
+  "Sporting CP",
+  "Stuttgart",
+  "Viking",
+  "Villarreal",
+  "Bayer Leverkusen",
+  "Benfica",
+  "Juventus",
+  "AC Milan",
+  "Lyon",
+  "AZ Alkmaar",
+  "Olympiacos",
+  "Real Sociedad",
+  "Marseille",
+  "Ferencváros",
+  "Viktoria Plzeň",
+  "Union Saint-Gilloise",
+  "Dinamo Zagreb",
+  "Red Bull Salzburg",
+  "Celtic",
+  "Sparta Prag",
+  "Rennes",
+  "Anderlecht",
+  "Sturm Graz",
+  "Lech Poznań",
+  "Crystal Palace",
+  "Bournemouth",
+  "Sunderland",
+  "Celje",
+  "Jagiellonia Białystok",
+  "Omonia",
+  "Celta Vigo",
+  "Hoffenheim",
+  "Beşiktaş",
+  "Torreense",
+  "Hapoel Be'er Sheva",
+  "NEC Nijmegen",
+  "OFI",
+  "Lillestrøm",
+  "Levski Sofya",
+  "Ararat-Armenia"
+ ],
+ "people": [
+  {
+   "id": "p1",
+   "name": "Fırat"
+  },
+  {
+   "id": "p2",
+   "name": "Afşin"
+  },
+  {
+   "id": "p3",
+   "name": "Saltuk"
+  },
+  {
+   "id": "p4",
+   "name": "Onur"
+  }
+ ],
+ "current": {
+  "id": "t1",
+  "name": "Turnuva 1",
+  "players": [
+   {
+    "pid": "p1",
+    "team": null
+   },
+   {
+    "pid": "p2",
+    "team": null
+   },
+   {
+    "pid": "p4",
+    "team": null
+   }
+  ],
+  "matches": [],
+  "startedAt": null
+ },
+ "archive": [],
+ "updatedAt": "2026-12-19T22:20:47.593Z"
+}
