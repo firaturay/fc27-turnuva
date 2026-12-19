@@ -112,8 +112,8 @@
   "matches": [
    {
     "id": "m1",
-    "hg": null,
-    "ag": null,
+    "hg": 2,
+    "ag": 2,
     "round": 1,
     "leg": 1,
     "home": "p2",
@@ -168,5 +168,5 @@
   "startedAt": "2026-12-19T22:22:24.274Z"
  },
  "archive": [],
- "updatedAt": "2026-12-19T22:22:24.274Z"
+ "updatedAt": "2026-12-19T22:22:41.012Z"
 }
