@@ -98,20 +98,20 @@
   "players": [
    {
     "pid": "p1",
-    "team": "Jagiellonia Białystok"
+    "team": "Fenerbahçe"
    },
    {
     "pid": "p2",
-    "team": "Sturm Graz"
+    "team": "NEC Nijmegen"
    },
    {
     "pid": "p4",
-    "team": "Sabah"
+    "team": "Real Madrid"
    }
   ],
   "matches": [],
   "startedAt": null
  },
  "archive": [],
- "updatedAt": "2026-12-19T22:21:45.620Z"
+ "updatedAt": "2026-12-19T22:22:20.954Z"
 }
