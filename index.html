@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050d24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>FC27 Turnuva</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Tek sütun, telefon öncelikli. Gece maçı havası: koyu lacivert zemin, gümüş yazı, açık mavi vurgu. */
+:root {
+  --bg: #050d24; --surface: #0c1a45; --surface2: #122766; --fg: #eef3ff; --muted: #9db0dc; --line: #223468;
+  --accent: #7fd7ff; --accent-fg: #04102e; --silver: #cfd8ee; --gold: #f2d27a; --warn: #ff9a85; --ok: #8fe3b0; --field: #061236;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh;
+  background: radial-gradient(120% 420px at 50% -60px, #1a3a8f 0%, rgba(26,58,143,0) 70%) no-repeat, var(--bg);
+  color: var(--fg); font: 400 16px/1.45 var(--text);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 22px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+[hidden] { display: none !important; }
+.wrap { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
+.stack { display: grid; gap: 12px; }
+header { display: grid; gap: 8px; justify-items: center; text-align: center; padding-top: 4px; }
+.stars { width: 130px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%23cfd8ee' d='M10 1l2.4 5.6 6 .5-4.6 4 1.4 5.9L10 13.9 4.8 17l1.4-5.9-4.6-4 6-.5z'/%3E%3C/svg%3E") repeat-x left center / 26px 20px; }
+h1 { font: 700 40px/1 var(--display); letter-spacing: .14em; margin: 0; text-transform: uppercase; color: #fff; }
+.sub { color: var(--silver); font: 600 14px var(--display); letter-spacing: .12em; text-transform: uppercase; }
+nav { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
+nav.admin { grid-template-columns: repeat(4, 1fr); }
+nav a { text-align: center; padding: 11px 4px; border-radius: 9px; color: var(--muted); text-decoration: none; font: 700 15px var(--display); letter-spacing: .08em; text-transform: uppercase; }
+nav a[aria-current="page"] { background: var(--accent); color: var(--accent-fg); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#status { font-size: 14px; text-align: center; color: var(--muted); }
+#status:empty { display: none; }
+details.panel:not([open]) { gap: 0; }
+#status.err { color: var(--warn); }
+#status.ok { color: var(--ok); }
+.panel { background: linear-gradient(180deg, var(--surface2) -80%, var(--surface) 40%); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; min-width: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+.panel h2 { margin: 0; font: 700 19px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--silver); }
+.empty { color: var(--muted); padding: 22px 8px; text-align: center; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { font: 700 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 11px 6px; text-align: right; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th:nth-child(2), td:nth-child(2) { text-align: left; min-width: 120px; }
+th:first-child, td:first-child { text-align: center; width: 30px; padding-left: 2px; padding-right: 2px; }
+td.pos { font: 700 20px var(--display); color: var(--muted); }
+tr.lead td { background: rgba(127,215,255,.08); }
+tr.lead td.pos { color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.nm { font-weight: 600; color: #fff; }
+.tm { color: var(--muted); font-size: 13px; }
+td.pts { font: 700 24px var(--display); color: #fff; }
+.round h3 { margin: 0; font: 700 19px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--silver); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.round h3 span { font: 500 13px var(--text); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.match { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.side { min-width: 0; overflow-wrap: anywhere; }
+.side.away { text-align: right; }
+.score { display: flex; align-items: center; gap: 6px; }
+.score input, .score .box { width: 50px; height: 46px; text-align: center; font: 700 24px var(--display); background: var(--field); color: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0; }
+.score .box { display: grid; place-items: center; }
+.score .box.blank { color: var(--muted); }
+.score input { -moz-appearance: textfield; }
+.score input:focus { border-color: var(--accent); }
+.score input::-webkit-outer-spin-button, .score input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.score b { color: var(--muted); }
+.row { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row > div { min-width: 0; overflow-wrap: anywhere; }
+.check { display: flex; gap: 10px; align-items: center; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+button {
+  font: 700 16px var(--display); letter-spacing: .08em; text-transform: uppercase; min-height: 46px; padding: 0 18px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface2); color: var(--fg); cursor: pointer;
+}
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+button.danger { color: var(--warn); background: transparent; }
+button.ghost { min-height: 36px; padding: 0 10px; color: var(--muted); background: transparent; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+.hint { color: var(--muted); font-size: 14px; margin: 0; }
+.inline { display: flex; gap: 8px; }
+label.f { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+input.t, textarea { width: 100%; min-width: 0; font: 400 16px var(--text); background: var(--field); color: #fff; border: 1px solid var(--line); border-radius: 10px; }
+input.t { height: 46px; padding: 0 12px; }
+textarea { min-height: 160px; padding: 10px; line-height: 1.4; }
+input.t:focus, textarea:focus { border-color: var(--accent); }
+.inline input.t { flex: 1; }
+details summary { cursor: pointer; font: 700 17px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--silver); min-height: 32px; }
+.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
+.champ { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.cup { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(242,210,122,.12); color: var(--gold); font: 700 20px var(--display); border: 1px solid rgba(242,210,122,.35); }
+.meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gold { color: var(--gold); }
+.foot { text-align: center; }
+.foot button { font: 500 14px var(--text); letter-spacing: 0; text-transform: none; color: var(--muted); background: transparent; border: 0; min-height: 36px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="stars" aria-hidden="true"></div>
+    <h1>FC27 Turnuva</h1>
+    <div class="sub" id="summary">Yükleniyor…</div>
+  </header>
+  <nav id="nav" aria-label="Bölümler">
+    <a href="#tablo" data-tab="tablo">Tablo</a>
+    <a href="#maclar" data-tab="maclar">Maçlar</a>
+    <a href="#gecmis" data-tab="gecmis">Geçmiş</a>
+    <a href="#yonetim" data-tab="yonetim" hidden>Yönetim</a>
+  </nav>
+  <div id="status" role="status" aria-live="polite"></div>
+  <main id="view"></main>
+  <div class="foot"><button id="refresh" type="button">Yenile</button> · <button id="adminlink" type="button">Yönetici girişi</button></div>
+</div>
+
+<script>
+"use strict";
+/* ---------- ayarlar ve depolama ---------- */
+const LS = "fc27-admin";
+function loadCfg() {
+  let c = {};
+  try { c = JSON.parse(localStorage.getItem(LS) || "{}") || {}; } catch (e) {}
+  const host = location.hostname, seg = location.pathname.split("/").filter(Boolean);
+  if (!c.owner && host.endsWith(".github.io")) c.owner = host.split(".")[0];
+  if (!c.repo && host.endsWith(".github.io")) c.repo = seg[0] && !seg[0].includes(".") ? seg[0] : host;
+  c.branch = c.branch || "main";
+  return c;
+}
+function saveCfg(c) { try { localStorage.setItem(LS, JSON.stringify(c)); return true; } catch (e) { return false; } }
+let CFG = loadCfg();
+const isAdmin = () => !!CFG.token;
+const DATA_PATH = "data/league.json";
+
+/* ---------- yardımcılar ---------- */
+const $ = (id) => document.getElementById(id);
+const view = $("view"), statusEl = $("status");
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value") e.value = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return e;
+}
+let tt = 0;
+function say(msg, kind) {
+  statusEl.textContent = msg; statusEl.className = kind || "";
+  clearTimeout(tt); if (msg && kind !== "err") tt = setTimeout(() => { statusEl.textContent = ""; statusEl.className = ""; }, 5000);
+}
+const isNum = (v) => typeof v === "number" && isFinite(v);
+const played = (m) => isNum(m.hg) && isNum(m.ag);
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const r = new Uint32Array(1); crypto.getRandomValues(r);
+    const j = r[0] % (i + 1); [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const fmt = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Istanbul" });
+const fdate = (iso) => iso ? fmt.format(new Date(iso)) : "—";
+const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+function b64decode(s) { const bin = atob(s.replace(/\s/g, "")); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
+function b64encode(str) { const u = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); }
+
+/* ---------- durum ---------- */
+let D = null, SHA = null, tab = "tablo", onlyOpen = false, confirm = "", busy = false;
+const person = (pid) => (D.people.find((p) => p.id === pid) || { name: "?" }).name;
+
+/* ---------- okuma / yazma ---------- */
+function apiUrl() { return "https://api.github.com/repos/" + encodeURIComponent(CFG.owner) + "/" + encodeURIComponent(CFG.repo) + "/contents/" + DATA_PATH; }
+function headers() {
+  const hd = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  if (CFG.token) hd.Authorization = "Bearer " + CFG.token;
+  return hd;
+}
+async function load() {
+  if (CFG.owner && CFG.repo) {
+    try {
+      const r = await fetch(apiUrl() + "?ref=" + encodeURIComponent(CFG.branch) + "&t=" + Date.now(), { headers: headers(), cache: "no-store" });
+      if (r.ok) { const j = await r.json(); D = JSON.parse(b64decode(j.content)); SHA = j.sha; return; }
+      if (isAdmin() && (r.status === 401 || r.status === 404)) say("GitHub anahtarı veya depo bilgisi hatalı görünüyor. Yönetim sekmesinden kontrol et.", "err");
+    } catch (e) {}
+  }
+  const r = await fetch(DATA_PATH + "?t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error("veri dosyası okunamadı");
+  D = await r.json(); SHA = null;
+}
+/* Sahibin anahtarıyla değişikliği depoya commit eder. */
+async function commit(mutate, message) {
+  if (!isAdmin()) { say("Bu işlem için yönetici girişi gerekiyor.", "err"); return false; }
+  if (busy) { say("Önceki kayıt sürüyor, birkaç saniye bekle."); return false; }
+  busy = true; say("Kaydediliyor…");
+  try {
+    if (!SHA) await load();
+    if (!SHA) throw { msg: "Depo bilgisi okunamadı. Yönetim sekmesinde kullanıcı adı, depo ve anahtarı kontrol et." };
+    const next = JSON.parse(JSON.stringify(D));
+    if (mutate(next) === false) { say(""); return false; }
+    next.updatedAt = new Date().toISOString();
+    const r = await fetch(apiUrl(), {
+      method: "PUT", headers: Object.assign({ "Content-Type": "application/json" }, headers()),
+      body: JSON.stringify({ message, content: b64encode(JSON.stringify(next, null, 1) + "\n"), sha: SHA, branch: CFG.branch })
+    });
+    if (r.status === 409 || r.status === 422) { await load(); render(true); throw { msg: "Veri başka bir yerden değişmiş. Sayfa yenilendi, işlemi tekrar yap." }; }
+    if (r.status === 401 || r.status === 403) throw { msg: "GitHub anahtarı yazmaya izin vermiyor. Anahtarın bu depo için 'Contents: Read and write' iznini kontrol et." };
+    if (!r.ok) throw { msg: "Kaydedilemedi (GitHub " + r.status + ")." };
+    const j = await r.json(); SHA = j.content.sha; D = next;
+    say("Kaydedildi.", "ok"); render(true); return true;
+  } catch (e) {
+    say((e && e.msg) || "Bağlantı hatası, kaydedilemedi. İnterneti kontrol edip tekrar dene.", "err"); return false;
+  } finally { busy = false; }
+}
+
+/* ---------- hesaplar ---------- */
+function standings(players, matches) {
+  const rows = new Map(players.map((p) => [p.pid, { pid: p.pid, team: p.team, o: 0, g: 0, b: 0, m: 0, gf: 0, ga: 0, pts: 0 }]));
+  for (const m of matches) {
+    if (!played(m)) continue;
+    const H = rows.get(m.home), A = rows.get(m.away);
+    if (!H || !A) continue;
+    H.o++; A.o++; H.gf += m.hg; H.ga += m.ag; A.gf += m.ag; A.ga += m.hg;
+    if (m.hg > m.ag) { H.g++; H.pts += 3; A.m++; }
+    else if (m.hg < m.ag) { A.g++; A.pts += 3; H.m++; }
+    else { H.b++; A.b++; H.pts++; A.pts++; }
+  }
+  return [...rows.values()].sort((a, b) =>
+    b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || person(a.pid).localeCompare(person(b.pid), "tr"));
+}
+function fixtures(pids) {
+  const ids = shuffle(pids.slice());
+  if (ids.length % 2) ids.push(null);
+  const n = ids.length, rounds = n - 1, first = [];
+  let arr = ids.slice();
+  for (let r = 0; r < rounds; r++) {
+    for (let i = 0; i < n / 2; i++) {
+      let a = arr[i], b = arr[n - 1 - i];
+      if (a == null || b == null) continue;
+      if ((i === 0 && r % 2) || (i > 0 && (r + i) % 2)) [a, b] = [b, a];
+      first.push({ round: r + 1, leg: 1, home: a, away: b });
+    }
+    arr = [arr[0], arr[n - 1], ...arr.slice(1, n - 1)];
+  }
+  const all = [...first, ...first.map((m) => ({ round: m.round + rounds, leg: 2, home: m.away, away: m.home }))];
+  return all.map((m, i) => Object.assign({ id: "m" + (i + 1), hg: null, ag: null }, m));
+}
+
+/* ---------- ortak parçalar ---------- */
+function standingsTable(players, matches) {
+  const rows = standings(players, matches);
+  const anyPlayed = matches.some(played);
+  return h("div", { class: "scroll" }, h("table", null,
+    h("thead", null, h("tr", null, ["#", "Takım", "O", "G", "B", "M", "AV", "P"].map((x) => h("th", null, x)))),
+    h("tbody", null, rows.map((r, i) => h("tr", { class: i === 0 && anyPlayed ? "lead" : "" },
+      h("td", { class: "pos" }, i + 1),
+      h("td", null, h("div", { class: "nm" }, r.team || person(r.pid)), r.team ? h("div", { class: "tm" }, person(r.pid)) : null),
+      h("td", null, r.o), h("td", null, r.g), h("td", null, r.b), h("td", null, r.m),
+      h("td", null, (r.gf - r.ga > 0 ? "+" : "") + (r.gf - r.ga)),
+      h("td", { class: "pts" }, r.pts))))));
+}
+function teamOf(t, pid) { return (t.players.find((p) => p.pid === pid) || {}).team || ""; }
+
+/* ---------- görünümler ---------- */
+function vTablo() {
+  const t = D.current;
+  if (!t || !t.players.length) return h("div", { class: "panel empty" }, "Aktif turnuva yok. Geçmiş sekmesinde önceki turnuvalara bakabilirsin.");
+  return h("div", { class: "panel" },
+    h("div", { class: "meta" }, t.name + " · " + (t.startedAt ? "Başladı: " + fdate(t.startedAt) : "Henüz başlamadı")),
+    standingsTable(t.players, t.matches),
+    h("p", { class: "hint" }, "Takımın altında onu yöneten oyuncu yazar. O oynanan, G galibiyet, B beraberlik, M mağlubiyet, AV averaj, P puan. Eşitlikte averaj, sonra attığı gol."));
+}
+function vMaclar() {
+  const t = D.current;
+  if (!t || !t.matches.length) return h("div", { class: "panel empty" }, "Fikstür henüz oluşturulmadı.");
+  const out = [h("label", { class: "toggle" },
+    h("input", { type: "checkbox", id: "onlyopen", checked: onlyOpen, onchange: (e) => { onlyOpen = e.target.checked; render(true); } }),
+    "Sadece oynanmamış maçları göster")];
+  const byRound = new Map();
+  for (const m of t.matches) { if (!byRound.has(m.round)) byRound.set(m.round, []); byRound.get(m.round).push(m); }
+  for (const [round, list] of [...byRound.entries()].sort((a, b) => a[0] - b[0])) {
+    const shown = list.filter((m) => !onlyOpen || !played(m));
+    if (!shown.length) continue;
+    out.push(h("section", { class: "panel round" },
+      h("h3", null, "Hafta " + round, h("span", null, list[0].leg === 1 ? "1. ayak" : "2. ayak (rövanş)")),
+      shown.map((m) => {
+        let mid;
+        if (isAdmin()) {
+          const hi = h("input", { type: "number", inputmode: "numeric", min: "0", max: "99", id: "h-" + m.id, "aria-label": "Ev sahibi golü", value: isNum(m.hg) ? m.hg : "" });
+          const ai = h("input", { type: "number", inputmode: "numeric", min: "0", max: "99", id: "a-" + m.id, "aria-label": "Deplasman golü", value: isNum(m.ag) ? m.ag : "" });
+          const go = () => saveScore(m.id, hi, ai);
+          hi.addEventListener("change", go); ai.addEventListener("change", go);
+          mid = [hi, h("b", null, "-"), ai];
+        } else {
+          const box = (v) => h("div", { class: "box" + (isNum(v) ? "" : " blank") }, isNum(v) ? v : "–");
+          mid = [box(m.hg), h("b", null, "-"), box(m.ag)];
+        }
+        return h("div", { class: "match" },
+          h("div", { class: "side" }, h("div", { class: "nm" }, teamOf(t, m.home) || person(m.home)), h("div", { class: "tm" }, person(m.home))),
+          h("div", { class: "score" }, mid),
+          h("div", { class: "side away" }, h("div", { class: "nm" }, teamOf(t, m.away) || person(m.away)), h("div", { class: "tm" }, person(m.away))));
+      })));
+  }
+  if (out.length === 1) out.push(h("div", { class: "panel empty" }, "Tüm maçlar oynandı."));
+  return h("div", { class: "stack" }, out);
+}
+function vGecmis() {
+  const arch = D.archive || [];
+  if (!arch.length) return h("div", { class: "panel empty" }, "Henüz tamamlanmış turnuva yok. İlk turnuva bitince burada tarihleriyle birlikte görünecek.");
+  /* tüm zamanlar */
+  const all = new Map();
+  const get = (pid) => { if (!all.has(pid)) all.set(pid, { pid, t: 0, c: 0, o: 0, g: 0, b: 0, m: 0, gf: 0, ga: 0, pts: 0 }); return all.get(pid); };
+  const champTeams = new Map();
+  for (const t of arch) {
+    const st = standings(t.players, t.matches);
+    st.forEach((r, i) => {
+      const a = get(r.pid); a.t++; a.o += r.o; a.g += r.g; a.b += r.b; a.m += r.m; a.gf += r.gf; a.ga += r.ga; a.pts += r.pts;
+      if (i === 0 && r.o > 0) { a.c++; champTeams.set(r.team, (champTeams.get(r.team) || 0) + 1); }
+    });
+  }
+  const rows = [...all.values()].sort((a, b) => b.c - a.c || b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || person(a.pid).localeCompare(person(b.pid), "tr"));
+  const allTime = h("section", { class: "panel" },
+    h("h2", null, "Tüm zamanlar"),
+    h("div", { class: "meta" }, arch.length + " turnuva · " + fdate(arch[0].startedAt) + " – " + fdate(arch[arch.length - 1].endedAt)),
+    h("div", { class: "scroll" }, h("table", null,
+      h("thead", null, h("tr", null, ["#", "Oyuncu", "Tur", "Şamp", "O", "G", "B", "M", "Gol", "AV", "P", "P/M"].map((x) => h("th", null, x)))),
+      h("tbody", null, rows.map((r, i) => h("tr", { class: i === 0 && r.c > 0 ? "lead" : "" },
+        h("td", { class: "pos" }, i + 1),
+        h("td", null, h("div", { class: "nm" }, person(r.pid))),
+        h("td", null, r.t), h("td", { class: r.c ? "gold" : "" }, r.c),
+        h("td", null, r.o), h("td", null, r.g), h("td", null, r.b), h("td", null, r.m),
+        h("td", null, r.gf + ":" + r.ga), h("td", null, (r.gf - r.ga > 0 ? "+" : "") + (r.gf - r.ga)),
+        h("td", { class: "pts" }, r.pts), h("td", null, r.o ? (r.pts / r.o).toFixed(2).replace(".", ",") : "–")))))),
+    champTeams.size ? h("p", { class: "hint" }, "Şampiyon takımlar: " + [...champTeams.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => k + (v > 1 ? " (" + v + ")" : "")).join(", ")) : null,
+    h("p", { class: "hint" }, "Yalnızca tamamlanan turnuvalar sayılır. P/M maç başına puan, sıralama önce şampiyonluk sayısına göre."));
+  /* turnuva listesi */
+  const list = [...arch].reverse().map((t) => {
+    const st = standings(t.players, t.matches), w = st[0];
+    const n = t.matches.filter(played).length;
+    return h("details", { class: "panel" },
+      h("summary", null, t.name),
+      h("div", { class: "champ" }, h("div", { class: "cup", "aria-hidden": "true" }, "1"),
+        h("div", null, h("div", { class: "nm gold" }, (w && w.team) || "—"), h("div", { class: "tm" }, "Şampiyon: " + (w ? person(w.pid) : "—")))),
+      h("div", { class: "meta" }, "Başlangıç: " + fdate(t.startedAt), h("br"), "Bitiş: " + fdate(t.endedAt), h("br"), n + " / " + t.matches.length + " maç oynandı"),
+      standingsTable(t.players, t.matches));
+  });
+  return h("div", { class: "stack" }, allTime, list);
+}
+function vYonetim() {
+  const out = [];
+  /* bağlantı */
+  const own = h("input", { class: "t", id: "cfg-owner", value: CFG.owner || "", autocapitalize: "off", autocomplete: "off" });
+  const rep = h("input", { class: "t", id: "cfg-repo", value: CFG.repo || "", autocapitalize: "off", autocomplete: "off" });
+  const br = h("input", { class: "t", id: "cfg-branch", value: CFG.branch || "main", autocapitalize: "off", autocomplete: "off" });
+  const tok = h("input", { class: "t", id: "cfg-token", type: "password", value: CFG.token || "", autocomplete: "off", placeholder: "github_pat_…" });
+  out.push(h("details", { class: "panel", open: !isAdmin() },
+    h("summary", null, "GitHub bağlantısı"),
+    h("p", { class: "hint" }, "Anahtar yalnızca bu cihazın tarayıcısında saklanır, depoya yazılmaz. Arkadaşların için gerekmez; onlar sadece görüntüler."),
+    h("label", { class: "f" }, "GitHub kullanıcı adı", own),
+    h("label", { class: "f" }, "Depo adı", rep),
+    h("label", { class: "f" }, "Dal (branch)", br),
+    h("label", { class: "f" }, "Erişim anahtarı (fine-grained token)", tok),
+    h("div", { class: "inline" },
+      h("button", { class: "primary", type: "button", onclick: async () => {
+        CFG = { owner: own.value.trim(), repo: rep.value.trim(), branch: br.value.trim() || "main", token: tok.value.trim() };
+        if (!saveCfg(CFG)) say("Tarayıcı ayarı saklayamadı, bu oturumla sınırlı kalacak.", "err");
+        SHA = null; await refresh(); if (isAdmin() && SHA) say("Bağlantı tamam, artık skor girebilirsin.", "ok");
+      } }, "Kaydet"),
+      isAdmin() ? h("button", { class: "danger", type: "button", onclick: () => { CFG.token = ""; saveCfg(CFG); location.hash = "#tablo"; render(true); say("Yönetici çıkışı yapıldı."); } }, "Çıkış") : null)));
+  if (!isAdmin()) return h("div", { class: "stack" }, out);
+
+  const t = D.current;
+  if (!t) {
+    out.unshift(h("section", { class: "panel" }, h("h2", null, "Yeni turnuva"),
+      h("p", { class: "hint" }, "Aktif turnuva yok. Yeni bir turnuva aç, katılımcıları seç ve takımları çek."),
+      h("button", { class: "primary", type: "button", onclick: () => commit((d) => {
+        d.current = { id: "t" + uid(), name: "Turnuva " + ((d.archive || []).length + 1), players: d.people.map((p) => ({ pid: p.id, team: null })), matches: [], startedAt: null };
+      }, "Yeni turnuva açıldı") }, "Yeni turnuva aç")));
+    return h("div", { class: "stack" }, out, poolPanel());
+  }
+  const started = !!t.startedAt;
+  const allTeams = t.players.length >= 2 && t.players.every((p) => p.team);
+  const sec = [h("h2", null, t.name)];
+  if (!started) {
+    sec.push(h("p", { class: "hint" }, "Bu turnuvaya katılacakları işaretle. Yeni oyuncu eklenince tüm zamanlar istatistiklerine de girer."));
+    for (const p of D.people) {
+      const inT = t.players.find((x) => x.pid === p.id);
+      sec.push(h("div", { class: "row" },
+        h("label", { class: "check" },
+          h("input", { type: "checkbox", id: "in-" + p.id, checked: !!inT, onchange: (e) => commit((d) => {
+            const c = d.current;
+            if (e.target.checked) { if (!c.players.some((x) => x.pid === p.id)) c.players.push({ pid: p.id, team: null }); }
+            else c.players = c.players.filter((x) => x.pid !== p.id);
+          }, (e.target.checked ? "Katılımcı eklendi: " : "Katılımcı çıkarıldı: ") + p.name) }),
+          h("div", null, h("div", { class: "nm" }, (inT && inT.team) || p.name), h("div", { class: "tm" }, inT ? (inT.team ? p.name : "Takım çekilmedi") : "Bu turnuvada yok")))));
+    }
+    const nn = h("input", { class: "t", id: "newname", maxlength: "24", placeholder: "Yeni oyuncu adı", autocomplete: "off" });
+    sec.push(h("form", { class: "inline", onsubmit: (e) => {
+      e.preventDefault();
+      const name = nn.value.trim().slice(0, 24);
+      if (!name) return;
+      if (D.people.some((p) => p.name.toLocaleLowerCase("tr") === name.toLocaleLowerCase("tr"))) { say("Bu isim zaten var.", "err"); return; }
+      commit((d) => { const id = "p" + uid(); d.people.push({ id, name }); d.current.players.push({ pid: id, team: null }); }, "Oyuncu eklendi: " + name);
+    } }, nn, h("button", { type: "submit" }, "Ekle")));
+    sec.push(h("button", { class: "primary", type: "button", disabled: t.players.length < 2, onclick: () => commit((d) => {
+      const pool = [...new Set((d.pool || []).map((x) => x.trim()).filter(Boolean))];
+      if (pool.length < d.current.players.length) { say("Takım havuzu oyuncu sayısından az.", "err"); return false; }
+      shuffle(pool); d.current.players.forEach((p, i) => { p.team = pool[i]; });
+    }, "Takımlar çekildi") }, allTeams ? "Takımları yeniden çek" : "Takımları çek"));
+    sec.push(h("button", { type: "button", disabled: !allTeams, onclick: () => commit((d) => {
+      d.current.matches = fixtures(d.current.players.map((p) => p.pid));
+      d.current.startedAt = new Date().toISOString();
+    }, "Turnuva başladı, fikstür oluşturuldu") }, "Fikstürü oluştur ve turnuvayı başlat"));
+    sec.push(h("p", { class: "hint" }, "Fikstür oluşturulduğu an turnuvanın başlangıç tarihi ve saati olarak kaydedilir. Herkes herkesle iç sahada ve deplasmanda birer kez oynar."));
+  } else {
+    const n = t.matches.filter(played).length;
+    sec.push(h("div", { class: "meta" }, "Başladı: " + fdate(t.startedAt) + " · " + n + " / " + t.matches.length + " maç oynandı"));
+    sec.push(h("p", { class: "hint" }, "Skorları Maçlar sekmesinden gir. Bitince turnuvayı kapat; bitiş tarihi ve saati kaydedilir, turnuva Geçmiş'e taşınır."));
+    if (confirm === "finish") {
+      sec.push(h("button", { class: "primary", type: "button", onclick: () => { confirm = ""; commit((d) => {
+        const c = d.current; c.endedAt = new Date().toISOString();
+        (d.archive = d.archive || []).push(c); d.current = null;
+      }, "Turnuva bitti: " + t.name); } }, n < t.matches.length ? "Evet, " + (t.matches.length - n) + " maç eksikken bitir" : "Evet, turnuvayı bitir"));
+      sec.push(h("button", { type: "button", onclick: () => { confirm = ""; render(true); } }, "Vazgeç"));
+    } else sec.push(h("button", { class: "primary", type: "button", onclick: () => { confirm = "finish"; render(true); } }, "Turnuvayı bitir ve arşivle"));
+    if (confirm === "cancel") {
+      sec.push(h("button", { class: "danger", type: "button", onclick: () => { confirm = ""; commit((d) => { d.current.matches = []; d.current.startedAt = null; }, "Fikstür iptal edildi"); } }, "Evet, fikstürü ve skorları sil"));
+    } else sec.push(h("button", { class: "danger", type: "button", onclick: () => { confirm = "cancel"; render(true); } }, "Fikstürü iptal et"));
+  }
+  out.unshift(h("section", { class: "panel" }, sec));
+  return h("div", { class: "stack" }, out, poolPanel());
+}
+function poolPanel() {
+  const ta = h("textarea", { id: "pooltext", "aria-label": "Takım havuzu, her satıra bir takım", value: (D.pool || []).join("\n") });
+  return h("details", { class: "panel" },
+    h("summary", null, "Takım havuzu (" + (D.pool || []).length + ")"),
+    h("p", { class: "hint" }, "2026-27 Şampiyonlar Ligi ve Avrupa Ligi lig aşaması takımları. Her satır bir takım."),
+    ta,
+    h("button", { type: "button", onclick: () => {
+      const teams = [...new Set(ta.value.split("\n").map((x) => x.trim()).filter(Boolean))];
+      if (teams.length < 2) { say("Havuzda en az iki takım olmalı.", "err"); return; }
+      commit((d) => { d.pool = teams; }, "Takım havuzu güncellendi");
+    } }, "Havuzu kaydet"));
+}
+async function saveScore(id, hi, ai) {
+  const hv = hi.value.trim(), av = ai.value.trim();
+  let hg = null, ag = null;
+  if (hv === "" && av === "") { /* skoru sil */ }
+  else if (hv === "" || av === "") return;
+  else {
+    hg = parseInt(hv, 10); ag = parseInt(av, 10);
+    if (!isFinite(hg) || !isFinite(ag) || hg < 0 || ag < 0) { say("Skor 0 veya daha büyük bir sayı olmalı.", "err"); return; }
+    hg = Math.min(hg, 99); ag = Math.min(ag, 99);
+  }
+  const m0 = D.current.matches.find((x) => x.id === id);
+  if (m0 && m0.hg === hg && m0.ag === ag) return;
+  const label = m0 ? (teamOf(D.current, m0.home) + " " + (hg ?? "") + "-" + (ag ?? "") + " " + teamOf(D.current, m0.away)) : id;
+  await commit((d) => { const m = d.current.matches.find((x) => x.id === id); if (!m) return false; m.hg = hg; m.ag = ag; }, hg == null ? "Skor silindi" : "Skor: " + label);
+}
+
+/* ---------- çizim ---------- */
+function render(force) {
+  const a = document.activeElement;
+  if (!force && a && view.contains(a) && a.tagName !== "BUTTON") return;
+  $("nav").classList.toggle("admin", isAdmin());
+  document.querySelector('nav a[data-tab="yonetim"]').hidden = !isAdmin() && tab !== "yonetim";
+  if (isAdmin() || tab === "yonetim") $("nav").classList.add("admin");
+  $("adminlink").textContent = isAdmin() ? "Yönetici modu açık" : "Yönetici girişi";
+  document.querySelectorAll("nav a").forEach((x) => { if (x.dataset.tab === tab) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
+  if (!D) { view.replaceChildren(tab === "yonetim" ? vYonetimNoData() : h("div", { class: "panel empty" }, "Yükleniyor…")); return; }
+  const t = D.current;
+  $("summary").textContent = t
+    ? t.name + " · " + t.players.length + " oyuncu" + (t.matches.length ? " · " + t.matches.filter(played).length + "/" + t.matches.length + " maç" : "")
+    : (D.archive || []).length + " turnuva tamamlandı";
+  const node = tab === "maclar" ? vMaclar() : tab === "gecmis" ? vGecmis() : tab === "yonetim" ? vYonetim() : vTablo();
+  view.replaceChildren(node);
+}
+function vYonetimNoData() { D = D || { people: [], pool: [], current: null, archive: [] }; return vYonetim(); }
+function route() {
+  const x = location.hash.replace("#", "");
+  tab = ["tablo", "maclar", "gecmis", "yonetim"].includes(x) ? x : "tablo";
+  confirm = "";
+  render(true);
+}
+async function refresh() {
+  say("Güncelleniyor…");
+  try { await load(); say(""); } catch (e) { say("Veri okunamadı. İnternet bağlantını kontrol edip Yenile'ye bas.", "err"); }
+  render(true);
+}
+window.addEventListener("hashchange", route);
+$("refresh").addEventListener("click", refresh);
+$("adminlink").addEventListener("click", () => { location.hash = "#yonetim"; });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && !busy) refresh(); });
+route();
+refresh();
+</script>
+</body>
+</html>
