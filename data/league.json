@@ -98,15 +98,15 @@
   "players": [
    {
     "pid": "p1",
-    "team": null
+    "team": "Slovan Bratislava"
    },
    {
     "pid": "p2",
-    "team": null
+    "team": "Manchester United"
    },
    {
     "pid": "p4",
-    "team": null
+    "team": "Lyon"
    }
   ],
   "matches": [],
@@ -190,5 +190,5 @@
    "endedAt": "2026-12-19T22:24:56.239Z"
   }
  ],
- "updatedAt": "2026-12-19T22:26:17.687Z"
+ "updatedAt": "2026-12-19T22:26:22.344Z"
 }
