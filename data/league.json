@@ -109,64 +109,9 @@
     "team": "Sabah"
    }
   ],
-  "matches": [
-   {
-    "id": "m1",
-    "hg": null,
-    "ag": null,
-    "round": 1,
-    "leg": 1,
-    "home": "p1",
-    "away": "p2"
-   },
-   {
-    "id": "m2",
-    "hg": null,
-    "ag": null,
-    "round": 2,
-    "leg": 1,
-    "home": "p1",
-    "away": "p4"
-   },
-   {
-    "id": "m3",
-    "hg": null,
-    "ag": null,
-    "round": 3,
-    "leg": 1,
-    "home": "p4",
-    "away": "p2"
-   },
-   {
-    "id": "m4",
-    "hg": null,
-    "ag": null,
-    "round": 4,
-    "leg": 2,
-    "home": "p2",
-    "away": "p1"
-   },
-   {
-    "id": "m5",
-    "hg": null,
-    "ag": null,
-    "round": 5,
-    "leg": 2,
-    "home": "p4",
-    "away": "p1"
-   },
-   {
-    "id": "m6",
-    "hg": null,
-    "ag": null,
-    "round": 6,
-    "leg": 2,
-    "home": "p2",
-    "away": "p4"
-   }
-  ],
-  "startedAt": "2026-12-19T22:21:02.598Z"
+  "matches": [],
+  "startedAt": null
  },
  "archive": [],
- "updatedAt": "2026-12-19T22:21:02.598Z"
+ "updatedAt": "2026-12-19T22:21:45.620Z"
 }
