@@ -162,11 +162,18 @@
     "round": 6,
     "leg": 2,
     "home": "p1",
-    "away": "p4"
+    "away": "p4",
+    "events": [
+     {
+      "side": "away",
+      "type": "yellow",
+      "player": "Medina"
+     }
+    ]
    }
   ],
   "startedAt": "2026-12-19T22:40:04.091Z"
  },
  "archive": [],
- "updatedAt": "2026-12-20T00:27:07.782Z"
+ "updatedAt": "2026-12-20T00:27:46.298Z"
 }
