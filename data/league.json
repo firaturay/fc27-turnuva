@@ -92,88 +92,91 @@
    "name": "Onur"
   }
  ],
- "current": {
-  "id": "tyo1weikw70",
-  "name": "Turnuva 2",
-  "players": [
-   {
-    "pid": "p1",
-    "team": "Feyenoord"
-   },
-   {
-    "pid": "p2",
-    "team": "PSG"
-   },
-   {
-    "pid": "p4",
-    "team": "Bayer Leverkusen"
-   }
-  ],
-  "matches": [
-   {
-    "id": "m1",
-    "hg": 3,
-    "ag": 3,
-    "round": 1,
-    "leg": 1,
-    "home": "p2",
-    "away": "p1"
-   },
-   {
-    "id": "m2",
-    "hg": 1,
-    "ag": 2,
-    "round": 2,
-    "leg": 1,
-    "home": "p2",
-    "away": "p4"
-   },
-   {
-    "id": "m3",
-    "hg": 2,
-    "ag": 1,
-    "round": 3,
-    "leg": 1,
-    "home": "p4",
-    "away": "p1"
-   },
-   {
-    "id": "m4",
-    "hg": 1,
-    "ag": 7,
-    "round": 4,
-    "leg": 2,
-    "home": "p1",
-    "away": "p2"
-   },
-   {
-    "id": "m5",
-    "hg": 3,
-    "ag": 2,
-    "round": 5,
-    "leg": 2,
-    "home": "p4",
-    "away": "p2"
-   },
-   {
-    "id": "m6",
-    "hg": 2,
-    "ag": 3,
-    "round": 6,
-    "leg": 2,
-    "home": "p1",
-    "away": "p4",
-    "events": [
-     {
-      "side": "away",
-      "type": "yellow",
-      "player": "Medina"
-     }
-    ]
-   }
-  ],
-  "startedAt": "2026-12-19T22:40:04.091Z"
- },
- "archive": [],
- "updatedAt": "2026-12-20T00:27:46.298Z"
+ "current": null,
+ "archive": [
+  {
+   "id": "tyo1weikw70",
+   "name": "Turnuva 2",
+   "players": [
+    {
+     "pid": "p1",
+     "team": "Feyenoord"
+    },
+    {
+     "pid": "p2",
+     "team": "PSG"
+    },
+    {
+     "pid": "p4",
+     "team": "Bayer Leverkusen"
+    }
+   ],
+   "matches": [
+    {
+     "id": "m1",
+     "hg": 3,
+     "ag": 3,
+     "round": 1,
+     "leg": 1,
+     "home": "p2",
+     "away": "p1"
+    },
+    {
+     "id": "m2",
+     "hg": 1,
+     "ag": 2,
+     "round": 2,
+     "leg": 1,
+     "home": "p2",
+     "away": "p4"
+    },
+    {
+     "id": "m3",
+     "hg": 2,
+     "ag": 1,
+     "round": 3,
+     "leg": 1,
+     "home": "p4",
+     "away": "p1"
+    },
+    {
+     "id": "m4",
+     "hg": 1,
+     "ag": 7,
+     "round": 4,
+     "leg": 2,
+     "home": "p1",
+     "away": "p2"
+    },
+    {
+     "id": "m5",
+     "hg": 3,
+     "ag": 2,
+     "round": 5,
+     "leg": 2,
+     "home": "p4",
+     "away": "p2"
+    },
+    {
+     "id": "m6",
+     "hg": 2,
+     "ag": 3,
+     "round": 6,
+     "leg": 2,
+     "home": "p1",
+     "away": "p4",
+     "events": [
+      {
+       "side": "away",
+       "type": "yellow",
+       "player": "Medina"
+      }
+     ]
+    }
+   ],
+   "startedAt": "2026-12-19T22:40:04.091Z",
+   "endedAt": "2026-12-20T00:28:11.883Z"
+  }
+ ],
+ "updatedAt": "2026-12-20T00:28:11.883Z"
 }
