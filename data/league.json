@@ -98,19 +98,19 @@
   "players": [
    {
     "pid": "p1",
-    "team": "Hapoel Be'er Sheva"
+    "team": "Benfica"
    },
    {
     "pid": "p2",
-    "team": "AEK Athens"
+    "team": "Jagiellonia Białystok"
    },
    {
     "pid": "p3",
-    "team": "Rennes"
+    "team": "Liverpool"
    },
    {
     "pid": "p4",
-    "team": "Sturm Graz"
+    "team": "Hoffenheim"
    }
   ],
   "matches": [],
@@ -201,5 +201,5 @@
    "endedAt": "2026-12-20T00:28:11.883Z"
   }
  ],
- "updatedAt": "2026-12-24T18:57:44.872Z"
+ "updatedAt": "2026-12-24T18:57:49.954Z"
 }
