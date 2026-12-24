@@ -92,7 +92,30 @@
    "name": "Onur"
   }
  ],
- "current": null,
+ "current": {
+  "id": "tqkgk5ibnok",
+  "name": "Turnuva 2",
+  "players": [
+   {
+    "pid": "p1",
+    "team": null
+   },
+   {
+    "pid": "p2",
+    "team": null
+   },
+   {
+    "pid": "p3",
+    "team": null
+   },
+   {
+    "pid": "p4",
+    "team": null
+   }
+  ],
+  "matches": [],
+  "startedAt": null
+ },
  "archive": [
   {
    "id": "tyo1weikw70",
@@ -178,5 +201,5 @@
    "endedAt": "2026-12-20T00:28:11.883Z"
   }
  ],
- "updatedAt": "2026-12-20T00:28:11.883Z"
+ "updatedAt": "2026-12-24T18:57:26.949Z"
 }
