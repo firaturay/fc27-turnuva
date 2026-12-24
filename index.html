@@ -3,146 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050d24">
+<meta name="theme-color" content="#e4e9e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1211" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>FC27 Turnuva</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Saira+Extra+Condensed:wght@600;700;800&display=swap">
 <style>
-/* Tek sütun, telefon öncelikli. Gece maçı havası: koyu lacivert zemin, gümüş yazı, açık mavi vurgu. */
+/* Arayüz siyah beyazdır; bütün rengi takımların formaları verir. Köşeler keskin, çizgiler kalın. */
 :root {
-  --bg: #050d24; --surface: #0c1a45; --surface2: #122766; --fg: #eef3ff; --muted: #9db0dc; --line: #223468;
-  --accent: #7fd7ff; --accent-fg: #04102e; --silver: #cfd8ee; --gold: #f2d27a; --warn: #ff9a85; --ok: #8fe3b0; --field: #061236;
-  --red: #ff5c5c; --yellow: #f5d33b;
-  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
-  --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
-  color-scheme: dark;
+  --bg: #e4e9e6; --surface: #f9fbfa; --fg: #101312; --muted: #505a55; --rule: #101312; --hair: #c6cec9;
+  --btn: #101312; --btn-fg: #f9fbfa; --field: #ffffff;
+  --red: #c4161c; --yellow: #f2c500; --win: #17713f; --draw: #8b958f; --loss: #c4161c;
+  --num: "Saira Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  --text: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
 }
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0f1211; --surface: #1a1f1d; --fg: #eff3f1; --muted: #a3aea8; --rule: #56615b; --hair: #313935;
+  --btn: #eff3f1; --btn-fg: #101312; --field: #0f1211;
+  --red: #ff7a75; --yellow: #f2c500; --win: #43b577; --draw: #7d8781; --loss: #ef5a55;
+  color-scheme: dark;
+} }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; min-height: 100vh;
-  background: radial-gradient(120% 420px at 50% -60px, #1a3a8f 0%, rgba(26,58,143,0) 70%) no-repeat, var(--bg);
-  color: var(--fg); font: 400 16px/1.45 var(--text);
-  padding-top: calc(env(safe-area-inset-top, 0px) + 22px);
-  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 48px);
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--text);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 [hidden] { display: none !important; }
 .wrap { max-width: 640px; margin: 0 auto; display: grid; gap: 16px; }
-.stack { display: grid; gap: 12px; }
-header { display: grid; gap: 8px; justify-items: center; text-align: center; padding-top: 4px; }
-.stars { width: 130px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%23cfd8ee' d='M10 1l2.4 5.6 6 .5-4.6 4 1.4 5.9L10 13.9 4.8 17l1.4-5.9-4.6-4 6-.5z'/%3E%3C/svg%3E") repeat-x left center / 26px 20px; }
-h1 { font: 700 40px/1 var(--display); letter-spacing: .14em; margin: 0; text-transform: uppercase; color: #fff; }
-.sub { color: var(--silver); font: 600 14px var(--display); letter-spacing: .12em; text-transform: uppercase; }
-nav { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
-nav.admin { grid-template-columns: repeat(4, 1fr); }
-nav a { text-align: center; padding: 11px 4px; border-radius: 9px; color: var(--muted); text-decoration: none; font: 700 15px var(--display); letter-spacing: .08em; text-transform: uppercase; }
-nav a[aria-current="page"] { background: var(--accent); color: var(--accent-fg); }
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-#status { font-size: 14px; text-align: center; color: var(--muted); }
+.wrap > *, main > * { min-width: 0; }
+.stack { display: grid; gap: 16px; }
+.in { padding-top: 14px; } .in > * { min-width: 0; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; }
+h1 { margin: 0; font: 800 30px/1 var(--num); text-transform: uppercase; }
+.sub { font-size: 14px; color: var(--muted); }
+h2, h3, summary { font: 800 26px/1.05 var(--num); text-transform: uppercase; margin: 0; }
+
+nav { position: fixed; inset: auto 0 0; z-index: 5; background: var(--surface); border-top: 2px solid var(--rule);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+nav > div { max-width: 640px; margin: 0 auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+nav a { display: grid; justify-items: center; gap: 2px; padding: 9px 4px 8px; min-height: 58px; color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600; border-top: 5px solid transparent; margin-top: -2px; }
+nav a[aria-current="page"] { color: var(--fg); border-top-color: var(--fg); }
+nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: miter; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+#status { position: fixed; z-index: 6; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); max-width: 608px; margin: 0 auto; background: var(--btn); color: var(--btn-fg); padding: 12px 14px; font-size: 15px; font-weight: 600; }
 #status:empty { display: none; }
+#status.err { background: #b01218; color: #fff; }
+
+.panel { background: var(--surface); border: 2px solid var(--rule); padding: 16px; display: grid; gap: 14px; }
 details.panel:not([open]) { gap: 0; }
-#status.err { color: var(--warn); }
-#status.ok { color: var(--ok); }
-.panel { background: linear-gradient(180deg, var(--surface2) -80%, var(--surface) 40%); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 12px; min-width: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
-.panel h2 { margin: 0; font: 700 19px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--silver); }
-.empty { color: var(--muted); padding: 22px 8px; text-align: center; }
-.scroll { overflow-x: auto; }
+.empty { padding: 32px 20px; justify-items: center; text-align: center; color: var(--muted); }
+.meta, .hint { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nm { font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.tm { font-size: 14px; color: var(--muted); }
+.shirt { display: block; flex: none; }
+.shirt svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Lider forması */
+.hero { border: 2px solid var(--rule); background: var(--surface); }
+.hero > svg { display: block; width: 100%; height: auto; }
+.cap { border-top: 2px solid var(--rule); padding: 12px 16px 14px; display: grid; gap: 3px; }
+.cap .nm { font: 800 28px/1 var(--num); text-transform: uppercase; }
+
+/* Puan tablosu */
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th { font: 700 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-td { padding: 11px 6px; text-align: right; border-bottom: 1px solid var(--line); }
-tr:last-child td { border-bottom: 0; }
-th:nth-child(2), td:nth-child(2) { text-align: left; min-width: 120px; }
-th:first-child, td:first-child { text-align: center; width: 30px; padding-left: 2px; padding-right: 2px; }
-td.pos { font: 700 20px var(--display); color: var(--muted); }
-tr.lead td { background: rgba(127,215,255,.08); }
-tr.lead td.pos { color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
-.nm { font-weight: 600; color: #fff; }
-.tm { color: var(--muted); font-size: 13px; }
-td.pts { font: 700 24px var(--display); color: #fff; }
-.round h3 { margin: 0; font: 700 19px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--silver); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.round h3 span { font: 500 13px var(--text); letter-spacing: 0; text-transform: none; color: var(--muted); }
-.match { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
-.mwrap { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 10px; }
-.mwrap .match { border-top: 0; padding: 0; align-items: start; }
-.ban { color: var(--red); font-size: 13px; font-weight: 600; margin-top: 4px; line-height: 1.35; }
-.evbox { display: grid; gap: 8px; }
-.evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.ev { display: flex; align-items: center; gap: 8px; font-size: 14px; min-width: 0; }
-.ev > span { min-width: 0; overflow-wrap: anywhere; }
-.evt { color: var(--muted); }
-.ic { width: 12px; height: 16px; border-radius: 2px; flex: none; }
-.ic.yellow { background: var(--yellow); }
-.ic.red { background: var(--red); }
-.ic.injury { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: var(--red); border: 1.5px solid var(--red); font: 700 14px/1 var(--text); }
-button.x { min-height: 32px; padding: 0 8px; margin-left: auto; background: transparent; border: 0; color: var(--muted); font: 400 22px/1 var(--text); letter-spacing: 0; }
-select { width: 100%; height: 42px; font: 500 15px var(--text); background: var(--field); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; }
-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.evform { display: grid; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; }
-.evsides { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.evsides .check input { width: 20px; height: 20px; }
-.side { min-width: 0; overflow-wrap: anywhere; }
-.side.away { text-align: right; }
+th { font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; padding: 0 4px 8px; border-bottom: 2px solid var(--rule); }
+td { padding: 10px 4px; text-align: right; border-bottom: 1px solid var(--hair); }
+tbody tr:last-child td { border-bottom: 0; padding-bottom: 0; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+.club { display: flex; align-items: center; gap: 10px; }
+.club .shirt { width: 40px; }
+td.pts { font: 800 32px/1 var(--num); }
+.form { display: flex; gap: 3px; margin-top: 5px; }
+.form i { width: 17px; height: 17px; display: grid; place-items: center; font: 700 12px/1 var(--text); color: #fff; }
+.form .G { background: #17713f; } .form .B { background: #626d67; } .form .M { background: #b01218; }
+
+/* Maçlar */
+.next { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; text-align: center; }
+.next .shirt { width: min(100%, 150px); margin: 0 auto 8px; }
+.next > b { font: 800 40px/1 var(--num); }
+.rh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.mwrap { border-top: 2px solid var(--rule); padding-top: 14px; display: grid; gap: 12px; }
+.match { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.side { min-width: 0; display: grid; gap: 1px; justify-items: start; }
+.side.away { text-align: right; justify-items: end; }
+.side .shirt { width: 52px; margin-bottom: 6px; }
+.side.lost .nm { font-weight: 500; }
 .score { display: flex; align-items: center; gap: 6px; }
-.score input, .score .box { width: 50px; height: 46px; text-align: center; font: 700 24px var(--display); background: var(--field); color: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0; }
-.score .box { display: grid; place-items: center; }
-.score .box.blank { color: var(--muted); }
-.score input { -moz-appearance: textfield; }
-.score input:focus { border-color: var(--accent); }
+.score input, .score .box { width: 54px; height: 64px; text-align: center; font: 800 46px/60px var(--num); border: 2px solid var(--rule); border-radius: 0; padding: 0; background: var(--field); color: var(--fg); -moz-appearance: textfield; appearance: textfield; }
+.score .box { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+.score .box.blank { background: transparent; color: var(--muted); border-color: var(--hair); }
 .score input::-webkit-outer-spin-button, .score input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.score b { color: var(--muted); }
-.row { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
-.row:first-child { border-top: 0; }
-.row > div { min-width: 0; overflow-wrap: anywhere; }
-.check { display: flex; gap: 10px; align-items: center; }
-.check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
-button {
-  font: 700 16px var(--display); letter-spacing: .08em; text-transform: uppercase; min-height: 46px; padding: 0 18px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--surface2); color: var(--fg); cursor: pointer;
-}
-button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-button.danger { color: var(--warn); background: transparent; }
-button.ghost { min-height: 36px; padding: 0 10px; color: var(--muted); background: transparent; }
-button:disabled { opacity: .4; cursor: not-allowed; }
-.hint { color: var(--muted); font-size: 14px; margin: 0; }
-.inline { display: flex; gap: 8px; }
-label.f { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
-input.t, textarea { width: 100%; min-width: 0; font: 400 16px var(--text); background: var(--field); color: #fff; border: 1px solid var(--line); border-radius: 10px; }
-input.t { height: 46px; padding: 0 12px; }
-textarea { min-height: 160px; padding: 10px; line-height: 1.4; }
-input.t:focus, textarea:focus { border-color: var(--accent); }
-.inline input.t { flex: 1; }
-details summary { cursor: pointer; font: 700 17px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--silver); min-height: 32px; }
-.toggle { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
-.toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
-.champ { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
-.cup { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(242,210,122,.12); color: var(--gold); font: 700 20px var(--display); border: 1px solid rgba(242,210,122,.35); }
-.meta { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.gold { color: var(--gold); }
-.foot { text-align: center; }
-.foot button { font: 500 14px var(--text); letter-spacing: 0; text-transform: none; color: var(--muted); background: transparent; border: 0; min-height: 36px; }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+.ban { color: var(--red); font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 6px; }
+.evbox { display: grid; gap: 10px; }
+.evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ev { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.ev > span:not(.ic) { min-width: 0; overflow-wrap: anywhere; }
+.evt { color: var(--muted); }
+.ic { width: 13px; height: 18px; flex: none; margin: 0 3px; }
+.ic.yellow { background: var(--yellow); outline: 1px solid rgba(0,0,0,.35); } .ic.red { background: #d2191f; }
+.ic.injury { width: 19px; height: 19px; margin: 0; background: linear-gradient(var(--red), var(--red)) center/19px 7px no-repeat, linear-gradient(var(--red), var(--red)) center/7px 19px no-repeat; }
+.evform { display: grid; gap: 12px; padding: 14px; border: 2px solid var(--rule); background: var(--bg); }
+.evsides { display: grid; gap: 4px; }
+
+/* Geçmiş */
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px 12px; }
+.wall > div { text-align: center; font-size: 14px; line-height: 1.3; }
+.wall .shirt { margin-bottom: 6px; }
+.career { border-top: 2px solid var(--rule); padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; }
+.career .who { font: 800 34px/1 var(--num); text-transform: uppercase; overflow-wrap: anywhere; }
+.career .cups { font-size: 14px; text-align: right; }
+.career .cups b { font: 800 34px/1 var(--num); margin-right: 5px; }
+.career > .bar, .career > dl { grid-column: 1 / -1; }
+.bar { display: flex; height: 26px; gap: 2px; }
+.bar i { display: grid; place-items: center; min-width: 30px; font: 700 13px/1 var(--text); color: #fff; }
+.bar .G { background: #17713f; } .bar .B { background: #626d67; } .bar .M { background: #b01218; }
+dl { margin: 0; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+dt { font-size: 13px; color: var(--muted); } dd { margin: 0; font-weight: 700; }
+.res { display: grid; font-size: 15px; }
+.res > div { display: grid; grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr); gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--hair); }
+.res b { font: 800 24px/1 var(--num); text-align: center; }
+.res span:last-child { text-align: right; }
+
+/* Formlar */
+summary { cursor: pointer; min-height: 44px; margin: -6px 0; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 700 32px/1 var(--num); } details[open] > summary::after { content: "–"; }
+button { font: 700 16px/1.2 var(--text); min-height: 48px; padding: 10px 18px; border: 2px solid var(--rule); border-radius: 0; background: var(--surface); color: var(--fg); cursor: pointer; touch-action: manipulation; }
+button.primary { background: var(--btn); color: var(--btn-fg); border-color: var(--btn); }
+button.danger { color: var(--red); border-color: var(--red); }
+button.icon { width: 48px; padding: 0; display: grid; place-items: center; }
+button.icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+button.x { width: 44px; min-height: 44px; padding: 0; margin-left: auto; border: 0; background: none; font: 400 26px/1 var(--text); color: var(--muted); }
+button:active { transform: translateY(2px); }
+button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+@media (hover: hover) { button:not(:disabled):hover { text-decoration: underline; text-underline-offset: 4px; } nav a:hover { color: var(--fg); } }
+input.t, textarea, select { width: 100%; min-width: 0; font: 400 16px/1.4 var(--text); background: var(--field); color: var(--fg); border: 2px solid var(--rule); border-radius: 0; }
+input.t, select { height: 48px; padding: 0 12px; }
+textarea { min-height: 200px; padding: 12px; }
+label.f { display: grid; gap: 5px; font-size: 15px; font-weight: 600; }
+.inline { display: flex; flex-wrap: wrap; gap: 10px; } .inline input.t { flex: 1 1 150px; }
+.check, .toggle { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; }
+.check input, .toggle input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--fg); }
+.row { border-top: 1px solid var(--hair); padding-top: 10px; }
+.row .shirt { width: 46px; }
+.foot { text-align: center; } .foot button { border: 0; background: none; font-weight: 500; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="stars" aria-hidden="true"></div>
-    <h1>FC27 Turnuva</h1>
-    <div class="sub" id="summary">Yükleniyor…</div>
+    <div><h1>FC27 Turnuva</h1><div class="sub" id="summary">Yükleniyor…</div></div>
+    <button id="refresh" class="icon" type="button" aria-label="Yenile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M19.4 11A8 8 0 1 0 20 14.5"/></svg></button>
   </header>
-  <nav id="nav" aria-label="Bölümler">
-    <a href="#tablo" data-tab="tablo">Tablo</a>
-    <a href="#maclar" data-tab="maclar">Maçlar</a>
-    <a href="#gecmis" data-tab="gecmis">Geçmiş</a>
-    <a href="#yonetim" data-tab="yonetim" hidden>Yönetim</a>
-  </nav>
-  <div id="status" role="status" aria-live="polite"></div>
   <main id="view"></main>
-  <div class="foot"><button id="refresh" type="button">Yenile</button> · <button id="adminlink" type="button">Yönetici girişi</button></div>
+  <div class="foot"><button id="adminlink" type="button">Yönetici girişi</button></div>
 </div>
+<div id="status" role="status" aria-live="polite"></div>
+<nav id="nav" aria-label="Bölümler"><div>
+  <a href="#tablo" data-tab="tablo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V11h6v10M9 21V4h6v17M15 21v-7h6v7M2 21h20"/></svg>Tablo</a>
+  <a href="#maclar" data-tab="maclar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zM12 5v14M2 9h3v6H2M22 9h-3v6h3"/><circle cx="12" cy="12" r="2.6"/></svg>Maçlar</a>
+  <a href="#gecmis" data-tab="gecmis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 15v5M7 21h10"/></svg>Geçmiş</a>
+  <a href="#yonetim" data-tab="yonetim" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><path d="M12 4h6v6h-6zM6 14h6v6H6z"/></svg>Yönetim</a>
+</div></nav>
 
 <script>
 "use strict";
@@ -282,66 +315,168 @@ function fixtures(pids) {
   return all.map((m, i) => Object.assign({ id: "m" + (i + 1), hg: null, ag: null }, m));
 }
 
-/* ---------- ortak parçalar ---------- */
-function standingsTable(players, matches) {
-  const rows = standings(players, matches);
-  const anyPlayed = matches.some(played);
-  return h("div", { class: "scroll" }, h("table", null,
-    h("thead", null, h("tr", null, ["#", "Takım", "O", "G", "B", "M", "AV", "P"].map((x) => h("th", null, x)))),
-    h("tbody", null, rows.map((r, i) => h("tr", { class: i === 0 && anyPlayed ? "lead" : "" },
-      h("td", { class: "pos" }, i + 1),
-      h("td", null, h("div", { class: "nm" }, r.team || person(r.pid)), r.team ? h("div", { class: "tm" }, person(r.pid)) : null),
-      h("td", null, r.o), h("td", null, r.g), h("td", null, r.b), h("td", null, r.m),
-      h("td", null, (r.gf - r.ga > 0 ? "+" : "") + (r.gf - r.ga)),
-      h("td", { class: "pts" }, r.pts))))));
+/* ---------- formalar ---------- */
+/* Takım: [desen, ana renk, ikinci renk]. Renkler kulüplerin geleneksel renklerinden esinlenir, resmî forma değildir. */
+const KITS = {
+  "AEK Athens":["solid","#f6cf12","#111"],"Arsenal":["sleeves","#db1f26","#fff"],"Aston Villa":["sleeves","#74163a","#8fc5ea"],"Atlético Madrid":["stripes","#cf2430","#fff"],
+  "FC Barcelona":["stripes","#1b3f8f","#a01c45"],"Bayern Münih":["solid","#d8102d","#fff"],"Bodø/Glimt":["solid","#fbdc14","#111"],"Borussia Dortmund":["sleeves","#fbdf10","#111"],
+  "Club Brugge":["stripes","#1470b8","#111"],"Como":["solid","#1f57a8","#fff"],"Fenerbahçe":["stripes","#14265c","#fbe122"],"Feyenoord":["halves","#d5202b","#fff"],
+  "Galatasaray":["halves","#f9b217","#a5172c"],"Inter":["stripes","#1450a8","#111"],"LASK":["stripes","#111","#fff"],"RB Leipzig":["chest","#fff","#d8163f"],
+  "Lens":["stripes","#e0202c","#f8d21c"],"Lille":["sleeves","#d81e2c","#1d2650"],"Liverpool":["solid","#c4122b","#fff"],"Manchester City":["solid","#76b4e2","#fff"],
+  "Manchester United":["solid","#d41f27","#111"],"Napoli":["solid","#1a95d8","#fff"],"PSG":["band","#14264f","#d8202e"],"Porto":["stripes","#1c56a8","#fff"],
+  "PSV":["stripes","#e01e2b","#fff"],"Real Betis":["stripes","#118a4b","#fff"],"Real Madrid":["solid","#fff","#c9a13b"],"Roma":["solid","#8d1b32","#f2ac1c"],
+  "Sabah":["solid","#2a9fd0","#fff"],"Shakhtar Donetsk":["stripes","#f1701d","#111"],"Slavia Prag":["halves","#fff","#d7202c"],"Slovan Bratislava":["solid","#58aee0","#fff"],
+  "Sporting CP":["hoops","#108052","#fff"],"Stuttgart":["chest","#fff","#d8202c"],"Viking":["solid","#17356f","#fff"],"Villarreal":["solid","#fbe019","#164a8c"],
+  "Bayer Leverkusen":["sash","#dc2025","#111"],"Benfica":["solid","#dd2029","#fff"],"Juventus":["stripes","#fff","#111"],"AC Milan":["stripes","#cb1b28","#111"],
+  "Lyon":["band","#fff","#d3233b"],"AZ Alkmaar":["sleeves","#d8202c","#fff"],"Olympiacos":["stripes","#d8202c","#fff"],"Real Sociedad":["stripes","#1765b0","#fff"],
+  "Marseille":["solid","#fff","#2fa4dc"],"Ferencváros":["stripes","#13804a","#fff"],"Viktoria Plzeň":["halves","#1d4f9c","#d5202b"],"Union Saint-Gilloise":["solid","#fbd91c","#1c4896"],
+  "Dinamo Zagreb":["solid","#1b55ab","#fff"],"Red Bull Salzburg":["sleeves","#fff","#d3183c"],"Celtic":["hoops","#fff","#128a4d"],"Sparta Prag":["solid","#861b30","#f7cf1c"],
+  "Rennes":["sleeves","#dc2026","#111"],"Anderlecht":["solid","#56308c","#fff"],"Sturm Graz":["solid","#151515","#fff"],"Lech Poznań":["solid","#1b57a8","#fff"],
+  "Crystal Palace":["stripes","#1b458f","#c8162e"],"Bournemouth":["stripes","#d5202a","#111"],"Sunderland":["stripes","#e11f2b","#fff"],"Celje":["solid","#fcd616","#1c4896"],
+  "Jagiellonia Białystok":["stripes","#fbd31b","#d5202a"],"Omonia":["solid","#128347","#fff"],"Celta Vigo":["solid","#8fc3e6","#c8202e"],"Hoffenheim":["solid","#1c5cab","#fff"],
+  "Beşiktaş":["stripes","#111","#fff"],"Torreense":["stripes","#8d1d38","#1c4896"],"Hapoel Be'er Sheva":["solid","#d8202a","#fff"],"NEC Nijmegen":["chest","#cc2030","#127c45"],
+  "OFI":["solid","#151515","#fff"],"Lillestrøm":["solid","#fbdb1a","#111"],"Levski Sofya":["solid","#1a52ab","#fff"],"Ararat-Armenia":["solid","#1c4896","#f1b21e"]
+};
+const BLANK = ["blank", "#cfd6d2", "#9aa49e"];
+function kitOf(team) {
+  if (!team) return BLANK;
+  if (Object.hasOwn(KITS, team)) return KITS[team];
+  let n = 7; for (const c of team) n = (n * 31 + c.codePointAt(0)) >>> 0; /* listede olmayan takım: addan üretilen sabit renk */
+  const hue = n % 360;
+  return [["solid", "stripes", "hoops", "halves", "sash", "chest"][(n >>> 9) % 6], "hsl(" + hue + " 62% 36%)", (n >>> 4) % 2 ? "#fff" : "hsl(" + ((hue + 170) % 360) + " 70% 72%)"];
 }
+/* w x h boyutunda kumaş deseni */
+function fabric([p, a, b], w, h) {
+  const r = (x, y, ww, hh) => `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${b}"/>`;
+  let s = `<rect width="${w}" height="${h}" fill="${a}"/>`;
+  if (p === "stripes") for (let i = 1; i < 9; i += 2) s += r(w * i / 9, 0, w / 9, h);
+  else if (p === "hoops") for (let i = 1; i < 8; i += 2) s += r(0, h * i / 8, w, h / 8);
+  else if (p === "halves") s += r(w / 2, 0, w / 2, h);
+  else if (p === "band") s += r(w * .39, 0, w * .22, h);
+  else if (p === "chest") s += r(0, h * .36, w, h * .17);
+  else if (p === "sleeves") s += r(0, 0, w * .23, h) + r(w * .77, 0, w * .23, h);
+  else if (p === "sash") s += `<path d="M0 ${h * .1}L${w} ${h * .78}V${h * 1.08}L0 ${h * .4}Z" fill="${b}"/>`;
+  return s;
+}
+/* Desen üstünde okunması için yazı beyaz dolgu, koyu kontur; tek açık renkte koyu dolgu. */
+function inkOf([p, a]) {
+  const light = ["#fff", "#f6cf12", "#fbdc14", "#fbdf10", "#fbe019", "#fbd91c", "#fcd616", "#fbdb1a", "#8fc3e6", "#cfd6d2"].includes(a);
+  return light && !["halves", "stripes"].includes(p) ? ["#111", "#fff"] : ["#fff", "#111"];
+}
+const SHIRT = "M34 6C40 14 60 14 66 6L81 12L99 35L85 48L78 40V95H22V40L15 48L1 35L19 12Z";
+let sid = 0;
+function shirt(team, num) {
+  const k = kitOf(team), id = "s" + (++sid), [f, o] = inkOf(k), e = h("span", { class: "shirt", "aria-hidden": "true" });
+  e.innerHTML = `<svg viewBox="0 0 100 100"><clipPath id="${id}"><path d="${SHIRT}"/></clipPath><g clip-path="url(#${id})">${fabric(k, 100, 100)}</g><path d="M34 6C40 14 60 14 66 6" fill="none" stroke="${k[2]}" stroke-width="5"/><path d="${SHIRT}" fill="none" stroke="var(--rule)" stroke-width="2.5" stroke-linejoin="round"/>` +
+    (num == null ? "" : `<text x="50" y="74" text-anchor="middle" font-size="50" style="font-family:var(--num);font-weight:800;paint-order:stroke" fill="${f}" stroke="${o}" stroke-width="5" stroke-linejoin="round"></text>`) + "</svg>";
+  if (num != null) e.querySelector("text").textContent = num;
+  return e;
+}
+/* Liderin formasının sırtı: oyuncunun adı ve numara yerine puanı */
+function shirtBack(team, name, num) {
+  const k = kitOf(team), [f, o] = inkOf(k), up = name.toLocaleUpperCase("tr"), t = document.createElement("template");
+  const st = `text-anchor="middle" fill="${f}" stroke="${o}" stroke-linejoin="round" style="font-family:var(--num);font-weight:800;paint-order:stroke`;
+  t.innerHTML = `<svg viewBox="0 0 360 290" role="img">${fabric(k, 360, 290)}<path d="M108 0C126 38 234 38 252 0Z" fill="#101312"/><path d="M108 -2C126 38 234 38 252 -2" fill="none" stroke="${k[2]}" stroke-width="13"/><path d="M99 -2C119 50 241 50 261 -2" fill="none" stroke="#101312" stroke-width="2" opacity=".55"/><text x="180" y="96" font-size="${Math.min(54, 520 / Math.max(up.length, 1))}" ${st};letter-spacing:.06em" stroke-width="8"></text><text x="180" y="266" font-size="216" ${st}" stroke-width="13"></text></svg>`;
+  const svg = t.content.firstChild, x = svg.querySelectorAll("text");
+  x[0].textContent = up; x[1].textContent = num;
+  svg.setAttribute("aria-label", name + ", " + num + " puan, " + team);
+  return svg;
+}
+
+/* ---------- ortak parçalar ---------- */
 function teamOf(t, pid) { return (t.players.find((p) => p.pid === pid) || {}).team || ""; }
+const sgn = (n) => (n > 0 ? "+" : "") + n;
+const pct = (r) => r.o ? (r.pts / r.o).toFixed(2).replace(".", ",") : "–";
+const RES = { G: "Galibiyet", B: "Beraberlik", M: "Mağlubiyet" };
+const opened = new Set();
+/* Açılır panel: sayfa yeniden çizilince açık kalır */
+function fold(key, title, kids, init) {
+  if (init && !fold.seen.has(key)) opened.add(key);
+  fold.seen.add(key);
+  return h("details", { class: "panel", open: opened.has(key), ontoggle: (e) => { if (e.target.isConnected) opened[e.target.open ? "add" : "delete"](key); } }, h("summary", null, title), h("div", { class: "stack in" }, kids));
+}
+fold.seen = new Set();
+function formOf(t, pid) {
+  return t.matches.filter((m) => played(m) && (m.home === pid || m.away === pid)).sort((a, b) => a.round - b.round).slice(-5)
+    .map((m) => { const d = m.home === pid ? m.hg - m.ag : m.ag - m.hg; return d > 0 ? "G" : d < 0 ? "M" : "B"; });
+}
+function standingsTable(t) {
+  return h("table", null,
+    h("thead", null, h("tr", null, ["Takım", "O", "AV", "P"].map((x) => h("th", { scope: "col" }, x)))),
+    h("tbody", null, standings(t.players, t.matches).map((r, i) => {
+      const f = formOf(t, r.pid);
+      return h("tr", null,
+        h("td", null, h("div", { class: "club" }, shirt(r.team, i + 1),
+          h("div", null, h("div", { class: "nm" }, r.team || person(r.pid)), h("div", { class: "tm" }, r.team ? person(r.pid) : "Takım çekilmedi"),
+            f.length ? h("div", { class: "form", role: "img", "aria-label": "Son maçlar: " + f.map((x) => RES[x]).join(", ") }, f.map((x) => h("i", { class: x }, x))) : null))),
+        h("td", null, r.o), h("td", null, sgn(r.gf - r.ga)), h("td", { class: "pts" }, r.pts));
+    })));
+}
+function hero(t, label) {
+  const w = standings(t.players, t.matches)[0];
+  return h("section", { class: "hero" }, shirtBack(w.team, person(w.pid), w.pts),
+    h("div", { class: "cap" }, h("div", { class: "tm" }, label), h("div", { class: "nm" }, w.team),
+      h("div", { class: "tm" }, w.g + " galibiyet, " + w.b + " beraberlik, " + w.m + " mağlubiyet")));
+}
 
 /* ---------- görünümler ---------- */
 function vTablo() {
-  const t = D.current;
-  if (!t || !t.players.length) return h("div", { class: "panel empty" }, "Aktif turnuva yok. Geçmiş sekmesinde önceki turnuvalara bakabilirsin.");
-  return h("div", { class: "panel" },
-    h("div", { class: "meta" }, t.name + " · " + (t.startedAt ? "Başladı: " + fdate(t.startedAt) : "Henüz başlamadı")),
-    standingsTable(t.players, t.matches),
-    h("p", { class: "hint" }, "Takımın altında onu yöneten oyuncu yazar. O oynanan, G galibiyet, B beraberlik, M mağlubiyet, AV averaj, P puan. Eşitlikte averaj, sonra attığı gol."));
+  let t = D.current;
+  const last = (D.archive || [])[(D.archive || []).length - 1];
+  const live = !!(t && t.players.length);
+  if (!live) t = last;
+  if (!t) return h("div", { class: "panel empty" }, shirt("", "?"), "Henüz turnuva yok. Yönetici yeni turnuva açınca puan durumu burada görünür.");
+  const any = t.matches.some(played);
+  return h("div", { class: "stack" },
+    any ? hero(t, live ? t.name + " lideri" : t.name + " şampiyonu") : null,
+    h("section", { class: "panel" },
+      h("h2", null, live ? "Puan durumu" : "Son turnuva"),
+      h("p", { class: "meta" }, live ? (t.startedAt ? "Başladı: " + fdate(t.startedAt) : "Turnuva henüz başlamadı.") : "Bitti: " + fdate(t.endedAt)),
+      standingsTable(t),
+      h("p", { class: "hint" }, "Formadaki sayı sıralama. O oynanan, AV averaj, P puan. Kutular son beş maç: G galibiyet, B beraberlik, M mağlubiyet. Eşitlikte averaj, sonra atılan gol.")));
+}
+function sideBlock(t, pid, cls, bans, lost) {
+  return h("div", { class: "side " + cls + (lost ? " lost" : "") }, shirt(teamOf(t, pid)), h("div", { class: "nm" }, teamOf(t, pid) || person(pid)), h("div", { class: "tm" }, person(pid)), banList(bans));
 }
 function vMaclar() {
   const t = D.current;
-  if (!t || !t.matches.length) return h("div", { class: "panel empty" }, "Fikstür henüz oluşturulmadı.");
-  const out = [h("label", { class: "toggle" },
+  if (!t || !t.matches.length) return h("div", { class: "panel empty" }, shirt("", "?"), t ? "Fikstür henüz oluşturulmadı." : "Şu an süren turnuva yok. Eski maçlar Geçmiş sekmesinde.");
+  const out = [], susp = suspensions(t), byRound = new Map();
+  const nx = [...t.matches].sort((a, b) => a.round - b.round).find((m) => !played(m));
+  if (nx) {
+    const s = (pid) => h("div", null, shirt(teamOf(t, pid)), h("div", { class: "nm" }, person(pid)), h("div", { class: "tm" }, teamOf(t, pid)));
+    out.push(h("section", { class: "panel" }, h("div", { class: "rh" }, h("h2", null, "Sıradaki maç"), h("span", { class: "meta" }, "Hafta " + nx.round)),
+      h("div", { class: "next" }, s(nx.home), h("b", { "aria-label": "karşı" }, "–"), s(nx.away))));
+  }
+  out.push(h("label", { class: "toggle" },
     h("input", { type: "checkbox", id: "onlyopen", checked: onlyOpen, onchange: (e) => { onlyOpen = e.target.checked; render(true); } }),
-    "Sadece oynanmamış maçları göster")];
-  const susp = suspensions(t);
-  const byRound = new Map();
+    "Sadece oynanmamış maçları göster"));
+  const base = out.length;
   for (const m of t.matches) { if (!byRound.has(m.round)) byRound.set(m.round, []); byRound.get(m.round).push(m); }
   for (const [round, list] of [...byRound.entries()].sort((a, b) => a[0] - b[0])) {
     const shown = list.filter((m) => !onlyOpen || !played(m));
     if (!shown.length) continue;
-    out.push(h("section", { class: "panel round" },
-      h("h3", null, "Hafta " + round, h("span", null, list[0].leg === 1 ? "1. ayak" : "2. ayak (rövanş)")),
+    out.push(h("section", { class: "panel" },
+      h("div", { class: "rh" }, h("h3", null, "Hafta " + round), h("span", { class: "meta" }, list[0].leg === 1 ? "1. ayak" : "2. ayak (rövanş)")),
       shown.map((m) => {
         let mid;
         if (isAdmin()) {
-          const hi = h("input", { type: "number", inputmode: "numeric", min: "0", max: "99", id: "h-" + m.id, "aria-label": "Ev sahibi golü", value: isNum(m.hg) ? m.hg : "" });
-          const ai = h("input", { type: "number", inputmode: "numeric", min: "0", max: "99", id: "a-" + m.id, "aria-label": "Deplasman golü", value: isNum(m.ag) ? m.ag : "" });
+          const inp = (k, pid, v) => h("input", { type: "number", inputmode: "numeric", min: "0", max: "99", id: k + "-" + m.id, "aria-label": (teamOf(t, pid) || person(pid)) + " golü", value: isNum(v) ? v : "" });
+          const hi = inp("h", m.home, m.hg), ai = inp("a", m.away, m.ag);
           const go = () => saveScore(m.id, hi, ai);
           hi.addEventListener("change", go); ai.addEventListener("change", go);
-          mid = [hi, h("b", null, "-"), ai];
+          mid = [hi, ai];
         } else {
           const box = (v) => h("div", { class: "box" + (isNum(v) ? "" : " blank") }, isNum(v) ? v : "–");
-          mid = [box(m.hg), h("b", null, "-"), box(m.ag)];
+          mid = [box(m.hg), box(m.ag)];
         }
         const bans = susp.get(m.id) || { home: [], away: [] };
         return h("div", { class: "mwrap" },
-          h("div", { class: "match" },
-            h("div", { class: "side" }, h("div", { class: "nm" }, teamOf(t, m.home) || person(m.home)), h("div", { class: "tm" }, person(m.home)), banList(bans.home)),
-            h("div", { class: "score" }, mid),
-            h("div", { class: "side away" }, h("div", { class: "nm" }, teamOf(t, m.away) || person(m.away)), h("div", { class: "tm" }, person(m.away)), banList(bans.away))),
+          h("div", { class: "match" }, sideBlock(t, m.home, "", bans.home, played(m) && m.hg < m.ag), h("div", { class: "score" }, mid), sideBlock(t, m.away, "away", bans.away, played(m) && m.ag < m.hg)),
           eventsBlock(t, m));
       })));
   }
-  if (out.length === 1) out.push(h("div", { class: "panel empty" }, "Tüm maçlar oynandı."));
+  if (out.length === base) out.push(h("div", { class: "panel empty" }, "Tüm maçlar oynandı."));
   return h("div", { class: "stack" }, out);
 }
 /* ---------- maç olayları ve cezalar ---------- */
@@ -385,7 +520,7 @@ function banList(list) {
   return h("div", { class: "ban" }, "Oynayamaz:", list.map((b) => h("div", null, b.name + " (" + b.why.join(", ") + ")")));
 }
 function evIcon(type) {
-  return type === "injury" ? h("span", { class: "ic injury", "aria-label": "Sakatlık" }, "+") : h("span", { class: "ic " + type, "aria-label": EV[type] });
+  return type === "injury" ? h("span", { class: "ic injury", role: "img", "aria-label": "Sakatlık" }) : h("span", { class: "ic " + type, role: "img", "aria-label": EV[type] });
 }
 function eventsBlock(t, m) {
   const evs = m.events || [];
@@ -414,10 +549,10 @@ function eventForm(t, m, f) {
   const radio = (s, pid) => h("label", { class: "check" },
     h("input", { type: "radio", name: "evside-" + m.id, id: "evside-" + s + "-" + m.id, checked: f.side === s, onchange: () => { ui[m.id].side = s; } }),
     teamOf(t, pid) || person(pid));
-  const name = h("input", { class: "t", id: "evname-" + m.id, maxlength: "40", placeholder: "Futbolcu adı", autocomplete: "off", autocapitalize: "words", value: f.name || "", oninput: (e) => { ui[m.id].name = e.target.value; } });
+  const name = h("input", { class: "t", id: "evname-" + m.id, maxlength: "40", autocomplete: "off", autocapitalize: "words", value: f.name || "", oninput: (e) => { ui[m.id].name = e.target.value; } });
   return h("form", { class: "evform", onsubmit: (e) => { e.preventDefault(); addEvent(m.id); } },
     h("div", { class: "evsides" }, radio("home", m.home), radio("away", m.away)),
-    name,
+    h("label", { class: "f" }, "Futbolcu adı", name),
     h("div", { class: "inline" },
       h("button", { class: "primary", type: "submit" }, EV[f.type] + " kaydet"),
       h("button", { type: "button", onclick: () => { delete ui[m.id]; render(true); } }, "Vazgeç")));
@@ -444,38 +579,33 @@ async function removeEvent(id, i, e) {
 
 function vGecmis() {
   const arch = D.archive || [];
-  if (!arch.length) return h("div", { class: "panel empty" }, "Henüz tamamlanmış turnuva yok. İlk turnuva bitince burada tarihleriyle birlikte görünecek.");
-  /* tüm zamanlar */
-  const all = new Map();
-  const get = (pid) => { if (!all.has(pid)) all.set(pid, { pid, t: 0, c: 0, o: 0, g: 0, b: 0, m: 0, gf: 0, ga: 0, pts: 0 }); return all.get(pid); };
-  const champTeams = new Map();
+  if (!arch.length) return h("div", { class: "panel empty" }, shirt("", "?"), "Henüz tamamlanmış turnuva yok. İlk turnuva bitince şampiyonun forması burada asılı olacak.");
+  const all = new Map(), wall = [];
   for (const t of arch) {
-    const st = standings(t.players, t.matches);
-    st.forEach((r, i) => {
-      const a = get(r.pid); a.t++; a.o += r.o; a.g += r.g; a.b += r.b; a.m += r.m; a.gf += r.gf; a.ga += r.ga; a.pts += r.pts;
-      if (i === 0 && r.o > 0) { a.c++; champTeams.set(r.team, (champTeams.get(r.team) || 0) + 1); }
+    standings(t.players, t.matches).forEach((r, i) => {
+      if (!all.has(r.pid)) all.set(r.pid, { pid: r.pid, t: 0, c: 0, o: 0, g: 0, b: 0, m: 0, gf: 0, ga: 0, pts: 0 });
+      const a = all.get(r.pid); a.t++;
+      for (const k of ["o", "g", "b", "m", "gf", "ga", "pts"]) a[k] += r[k];
+      if (i === 0 && r.o > 0) {
+        a.c++;
+        wall.unshift(h("div", null, shirt(r.team, r.pts), h("div", { class: "nm" }, person(r.pid)), h("div", null, r.team), h("div", { class: "tm" }, t.name)));
+      }
     });
   }
   const rows = [...all.values()].sort((a, b) => b.c - a.c || b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || person(a.pid).localeCompare(person(b.pid), "tr"));
+  const fact = (k, v) => h("div", null, h("dt", null, k), h("dd", null, v));
   const allTime = h("section", { class: "panel" },
     h("h2", null, "Tüm zamanlar"),
-    h("div", { class: "meta" }, arch.length + " turnuva · " + fdate(arch[0].startedAt) + " – " + fdate(arch[arch.length - 1].endedAt)),
-    h("div", { class: "scroll" }, h("table", null,
-      h("thead", null, h("tr", null, ["#", "Oyuncu", "Tur", "Şamp", "O", "G", "B", "M", "Gol", "AV", "P", "P/M"].map((x) => h("th", null, x)))),
-      h("tbody", null, rows.map((r, i) => h("tr", { class: i === 0 && r.c > 0 ? "lead" : "" },
-        h("td", { class: "pos" }, i + 1),
-        h("td", null, h("div", { class: "nm" }, person(r.pid))),
-        h("td", null, r.t), h("td", { class: r.c ? "gold" : "" }, r.c),
-        h("td", null, r.o), h("td", null, r.g), h("td", null, r.b), h("td", null, r.m),
-        h("td", null, r.gf + ":" + r.ga), h("td", null, (r.gf - r.ga > 0 ? "+" : "") + (r.gf - r.ga)),
-        h("td", { class: "pts" }, r.pts), h("td", null, r.o ? (r.pts / r.o).toFixed(2).replace(".", ",") : "–")))))),
-    champTeams.size ? h("p", { class: "hint" }, "Şampiyon takımlar: " + [...champTeams.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => k + (v > 1 ? " (" + v + ")" : "")).join(", ")) : null,
-    h("p", { class: "hint" }, "Yalnızca tamamlanan turnuvalar sayılır. P/M maç başına puan, sıralama önce şampiyonluk sayısına göre." + (isAdmin() ? " Bir turnuvayı silmek için aşağıdan aç." : "")));
-  /* turnuva listesi */
+    h("p", { class: "meta" }, arch.length + " turnuva, ilki " + fdate(arch[0].startedAt)),
+    rows.map((r) => h("div", { class: "career" },
+      h("div", { class: "who" }, person(r.pid)),
+      h("div", { class: "cups" }, h("b", null, r.c), "şampiyonluk"),
+      r.o ? h("div", { class: "bar", role: "img", "aria-label": r.g + " galibiyet, " + r.b + " beraberlik, " + r.m + " mağlubiyet" },
+        [["G", r.g], ["B", r.b], ["M", r.m]].filter((x) => x[1]).map(([k, v]) => h("i", { class: k, style: "flex:" + v }, v + k))) : null,
+      h("dl", null, fact("Turnuva", r.t), fact("Maç", r.o), fact("Gol", r.gf + ":" + r.ga), fact("Puan", r.pts), fact("Maç başı", pct(r))))),
+    h("p", { class: "hint" }, "G galibiyet, B beraberlik, M mağlubiyet. Yalnızca tamamlanan turnuvalar sayılır; sıralama önce şampiyonluk, sonra puana göre."));
   const list = [...arch].reverse().map((t) => {
-    const st = standings(t.players, t.matches), w = st[0];
-    const n = t.matches.filter(played).length;
-    const key = "del:" + t.id + ":" + t.endedAt;
+    const n = t.matches.filter(played).length, key = "del:" + t.id + ":" + t.endedAt;
     let del = null;
     if (isAdmin()) {
       del = confirm === key
@@ -489,15 +619,32 @@ function vGecmis() {
             h("button", { type: "button", onclick: () => { confirm = ""; render(true); } }, "Vazgeç"))
         : h("button", { class: "danger", type: "button", onclick: () => { confirm = key; render(true); } }, "Bu turnuvayı sil");
     }
-    return h("details", { class: "panel", open: confirm === key },
-      h("summary", null, t.name),
-      h("div", { class: "champ" }, h("div", { class: "cup", "aria-hidden": "true" }, "1"),
-        h("div", null, h("div", { class: "nm gold" }, (w && w.team) || "—"), h("div", { class: "tm" }, "Şampiyon: " + (w ? person(w.pid) : "—")))),
-      h("div", { class: "meta" }, "Başlangıç: " + fdate(t.startedAt), h("br"), "Bitiş: " + fdate(t.endedAt), h("br"), n + " / " + t.matches.length + " maç oynandı"),
-      standingsTable(t.players, t.matches),
-      del);
+    return fold(key, t.name, [
+      h("p", { class: "meta" }, "Başlangıç: " + fdate(t.startedAt), h("br"), "Bitiş: " + fdate(t.endedAt), h("br"), n + " / " + t.matches.length + " maç oynandı"),
+      standingsTable(t),
+      h("h3", null, "Sonuçlar"),
+      h("div", { class: "res" }, [...t.matches].sort((a, b) => a.round - b.round).map((m) => h("div", null,
+        h("span", null, teamOf(t, m.home) || person(m.home)), h("b", null, played(m) ? m.hg + " - " + m.ag : "–"), h("span", null, teamOf(t, m.away) || person(m.away))))),
+      del]);
   });
-  return h("div", { class: "stack" }, allTime, list);
+  return h("div", { class: "stack" },
+    wall.length ? h("section", { class: "panel" }, h("h2", null, "Şampiyonlar"), h("div", { class: "wall" }, wall), h("p", { class: "hint" }, "Formadaki sayı, şampiyonun o turnuvada topladığı puan.")) : null,
+    allTime, list);
+}
+/* Çekiliş: formalar sırayla durana kadar havuzdan rastgele döner */
+function drawShow() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const pool = D.pool || [];
+  view.querySelectorAll(".row[data-team]").forEach((row, i) => {
+    const s = row.querySelector(".shirt"), nm = row.querySelector(".nm"), real = row.dataset.team, end = performance.now() + 700 + i * 450;
+    const step = () => {
+      if (!row.isConnected) return;
+      const done = performance.now() >= end, x = done ? real : pool[Math.floor(Math.random() * pool.length)];
+      s.replaceChildren(...shirt(x).childNodes); nm.textContent = done ? real : "…";
+      if (!done) setTimeout(step, 80);
+    };
+    step();
+  });
 }
 function vYonetim() {
   const out = [];
@@ -506,8 +653,7 @@ function vYonetim() {
   const rep = h("input", { class: "t", id: "cfg-repo", value: CFG.repo || "", autocapitalize: "off", autocomplete: "off" });
   const br = h("input", { class: "t", id: "cfg-branch", value: CFG.branch || "main", autocapitalize: "off", autocomplete: "off" });
   const tok = h("input", { class: "t", id: "cfg-token", type: "password", value: CFG.token || "", autocomplete: "off", placeholder: "github_pat_…" });
-  out.push(h("details", { class: "panel", open: !isAdmin() },
-    h("summary", null, "GitHub bağlantısı"),
+  out.push(fold("cfg", "GitHub bağlantısı", [
     h("p", { class: "hint" }, "Anahtar yalnızca bu cihazın tarayıcısında saklanır, depoya yazılmaz. Arkadaşların için gerekmez; onlar sadece görüntüler."),
     h("label", { class: "f" }, "GitHub kullanıcı adı", own),
     h("label", { class: "f" }, "Depo adı", rep),
@@ -519,7 +665,7 @@ function vYonetim() {
         if (!saveCfg(CFG)) say("Tarayıcı ayarı saklayamadı, bu oturumla sınırlı kalacak.", "err");
         SHA = null; await refresh(); if (isAdmin() && SHA) say("Bağlantı tamam, artık skor girebilirsin.", "ok");
       } }, "Kaydet"),
-      isAdmin() ? h("button", { class: "danger", type: "button", onclick: () => { CFG.token = ""; saveCfg(CFG); location.hash = "#tablo"; render(true); say("Yönetici çıkışı yapıldı."); } }, "Çıkış") : null)));
+      isAdmin() ? h("button", { class: "danger", type: "button", onclick: () => { CFG.token = ""; saveCfg(CFG); location.hash = "#tablo"; render(true); say("Yönetici çıkışı yapıldı."); } }, "Çıkış") : null)], !isAdmin()));
   if (!isAdmin()) return h("div", { class: "stack" }, out);
 
   const t = D.current;
@@ -527,7 +673,7 @@ function vYonetim() {
     out.unshift(h("section", { class: "panel" }, h("h2", null, "Yeni turnuva"),
       h("p", { class: "hint" }, "Aktif turnuva yok. Yeni bir turnuva aç, katılımcıları seç ve takımları çek."),
       h("button", { class: "primary", type: "button", onclick: () => commit((d) => {
-        d.current = { id: "t" + uid(), name: "Turnuva " + ((d.archive || []).length + 1), players: d.people.map((p) => ({ pid: p.id, team: null })), matches: [], startedAt: null };
+        d.current = { id: "t" + uid(), name: "Turnuva " + (Math.max(0, ...(d.archive || []).map((x) => +((/^Turnuva (\d+)$/.exec(x.name) || [])[1] || 0))) + 1), players: d.people.map((p) => ({ pid: p.id, team: null })), matches: [], startedAt: null };
       }, "Yeni turnuva açıldı") }, "Yeni turnuva aç")));
     return h("div", { class: "stack" }, out, poolPanel());
   }
@@ -538,16 +684,17 @@ function vYonetim() {
     sec.push(h("p", { class: "hint" }, "Bu turnuvaya katılacakları işaretle. Yeni oyuncu eklenince tüm zamanlar istatistiklerine de girer."));
     for (const p of D.people) {
       const inT = t.players.find((x) => x.pid === p.id);
-      sec.push(h("div", { class: "row" },
+      sec.push(h("div", { class: "row", "data-team": inT && inT.team },
         h("label", { class: "check" },
           h("input", { type: "checkbox", id: "in-" + p.id, checked: !!inT, onchange: (e) => commit((d) => {
             const c = d.current;
             if (e.target.checked) { if (!c.players.some((x) => x.pid === p.id)) c.players.push({ pid: p.id, team: null }); }
             else c.players = c.players.filter((x) => x.pid !== p.id);
           }, (e.target.checked ? "Katılımcı eklendi: " : "Katılımcı çıkarıldı: ") + p.name) }),
+          shirt(inT && inT.team, inT && inT.team ? null : "?"),
           h("div", null, h("div", { class: "nm" }, (inT && inT.team) || p.name), h("div", { class: "tm" }, inT ? (inT.team ? p.name : "Takım çekilmedi") : "Bu turnuvada yok")))));
     }
-    const nn = h("input", { class: "t", id: "newname", maxlength: "24", placeholder: "Yeni oyuncu adı", autocomplete: "off" });
+    const nn = h("input", { class: "t", id: "newname", maxlength: "24", placeholder: "Yeni oyuncu adı", "aria-label": "Yeni oyuncu adı", autocomplete: "off" });
     sec.push(h("form", { class: "inline", onsubmit: (e) => {
       e.preventDefault();
       const name = nn.value.trim().slice(0, 24);
@@ -555,11 +702,11 @@ function vYonetim() {
       if (D.people.some((p) => p.name.toLocaleLowerCase("tr") === name.toLocaleLowerCase("tr"))) { say("Bu isim zaten var.", "err"); return; }
       commit((d) => { const id = "p" + uid(); d.people.push({ id, name }); d.current.players.push({ pid: id, team: null }); }, "Oyuncu eklendi: " + name);
     } }, nn, h("button", { type: "submit" }, "Ekle")));
-    sec.push(h("button", { class: "primary", type: "button", disabled: t.players.length < 2, onclick: () => commit((d) => {
+    sec.push(h("button", { class: "primary", type: "button", disabled: t.players.length < 2, onclick: async () => { const ok = await commit((d) => {
       const pool = [...new Set((d.pool || []).map((x) => x.trim()).filter(Boolean))];
       if (pool.length < d.current.players.length) { say("Takım havuzu oyuncu sayısından az.", "err"); return false; }
       shuffle(pool); d.current.players.forEach((p, i) => { p.team = pool[i]; });
-    }, "Takımlar çekildi") }, allTeams ? "Takımları yeniden çek" : "Takımları çek"));
+    }, "Takımlar çekildi"); if (ok) drawShow(); } }, allTeams ? "Takımları yeniden çek" : "Takımları çek"));
     sec.push(h("button", { type: "button", disabled: !allTeams, onclick: () => commit((d) => {
       d.current.matches = fixtures(d.current.players.map((p) => p.pid));
       d.current.startedAt = new Date().toISOString();
@@ -585,15 +732,14 @@ function vYonetim() {
 }
 function poolPanel() {
   const ta = h("textarea", { id: "pooltext", "aria-label": "Takım havuzu, her satıra bir takım", value: (D.pool || []).join("\n") });
-  return h("details", { class: "panel" },
-    h("summary", null, "Takım havuzu (" + (D.pool || []).length + ")"),
+  return fold("pool", "Takım havuzu (" + (D.pool || []).length + ")", [
     h("p", { class: "hint" }, "2026-27 Şampiyonlar Ligi ve Avrupa Ligi lig aşaması takımları. Her satır bir takım."),
     ta,
     h("button", { type: "button", onclick: () => {
       const teams = [...new Set(ta.value.split("\n").map((x) => x.trim()).filter(Boolean))];
       if (teams.length < 2) { say("Havuzda en az iki takım olmalı.", "err"); return; }
       commit((d) => { d.pool = teams; }, "Takım havuzu güncellendi");
-    } }, "Havuzu kaydet"));
+    } }, "Havuzu kaydet")]);
 }
 async function saveScore(id, hi, ai) {
   const hv = hi.value.trim(), av = ai.value.trim();
@@ -615,10 +761,8 @@ async function saveScore(id, hi, ai) {
 function render(force) {
   const a = document.activeElement;
   if (!force && a && view.contains(a) && a.tagName !== "BUTTON") return;
-  $("nav").classList.toggle("admin", isAdmin());
   document.querySelector('nav a[data-tab="yonetim"]').hidden = !isAdmin() && tab !== "yonetim";
-  if (isAdmin() || tab === "yonetim") $("nav").classList.add("admin");
-  $("adminlink").textContent = isAdmin() ? "Yönetici modu açık" : "Yönetici girişi";
+  $("adminlink").textContent = isAdmin() ? "Yönetici modu açık, ayarlara git" : "Yönetici girişi";
   document.querySelectorAll("nav a").forEach((x) => { if (x.dataset.tab === tab) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
   if (!D) { view.replaceChildren(tab === "yonetim" ? vYonetimNoData() : h("div", { class: "panel empty" }, "Yükleniyor…")); return; }
   const t = D.current;
@@ -633,7 +777,7 @@ function route() {
   const x = location.hash.replace("#", "");
   tab = ["tablo", "maclar", "gecmis", "yonetim"].includes(x) ? x : "tablo";
   confirm = "";
-  render(true);
+  render(true); scrollTo(0, 0);
 }
 async function refresh() {
   say("Güncelleniyor…");
