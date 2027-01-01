@@ -98,15 +98,15 @@
   "players": [
    {
     "pid": "p1",
-    "team": "FC Barcelona"
+    "team": "Shakhtar Donetsk"
    },
    {
     "pid": "p2",
-    "team": "Levski Sofya"
+    "team": "Olympiacos"
    },
    {
     "pid": "p3",
-    "team": "Lyon"
+    "team": "Bodø/Glimt"
    }
   ],
   "matches": [],
@@ -197,5 +197,5 @@
    "endedAt": "2026-12-20T00:28:11.883Z"
   }
  ],
- "updatedAt": "2027-01-01T16:42:06.884Z"
+ "updatedAt": "2027-01-01T16:50:11.888Z"
 }
