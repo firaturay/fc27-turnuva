@@ -109,8 +109,63 @@
     "team": "Bodø/Glimt"
    }
   ],
-  "matches": [],
-  "startedAt": null
+  "matches": [
+   {
+    "id": "m1",
+    "hg": null,
+    "ag": null,
+    "round": 1,
+    "leg": 1,
+    "home": "p1",
+    "away": "p2"
+   },
+   {
+    "id": "m2",
+    "hg": null,
+    "ag": null,
+    "round": 2,
+    "leg": 1,
+    "home": "p1",
+    "away": "p3"
+   },
+   {
+    "id": "m3",
+    "hg": null,
+    "ag": null,
+    "round": 3,
+    "leg": 1,
+    "home": "p3",
+    "away": "p2"
+   },
+   {
+    "id": "m4",
+    "hg": null,
+    "ag": null,
+    "round": 4,
+    "leg": 2,
+    "home": "p2",
+    "away": "p1"
+   },
+   {
+    "id": "m5",
+    "hg": null,
+    "ag": null,
+    "round": 5,
+    "leg": 2,
+    "home": "p3",
+    "away": "p1"
+   },
+   {
+    "id": "m6",
+    "hg": null,
+    "ag": null,
+    "round": 6,
+    "leg": 2,
+    "home": "p2",
+    "away": "p3"
+   }
+  ],
+  "startedAt": "2027-01-01T16:50:32.587Z"
  },
  "archive": [
   {
@@ -197,5 +252,5 @@
    "endedAt": "2026-12-20T00:28:11.883Z"
   }
  ],
- "updatedAt": "2027-01-01T16:50:11.888Z"
+ "updatedAt": "2027-01-01T16:50:32.587Z"
 }
