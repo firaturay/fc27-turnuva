@@ -92,88 +92,7 @@
    "name": "Onur"
   }
  ],
- "current": {
-  "id": "tqkgk5ibnok",
-  "name": "Turnuva 2",
-  "players": [
-   {
-    "pid": "p1",
-    "team": "Shakhtar Donetsk"
-   },
-   {
-    "pid": "p2",
-    "team": "Olympiacos"
-   },
-   {
-    "pid": "p3",
-    "team": "Bodø/Glimt"
-   }
-  ],
-  "matches": [
-   {
-    "id": "m1",
-    "hg": 2,
-    "ag": 6,
-    "round": 1,
-    "leg": 1,
-    "home": "p1",
-    "away": "p2",
-    "events": [
-     {
-      "side": "home",
-      "type": "red",
-      "player": "Tobias"
-     }
-    ]
-   },
-   {
-    "id": "m2",
-    "hg": 5,
-    "ag": 5,
-    "round": 2,
-    "leg": 1,
-    "home": "p1",
-    "away": "p3"
-   },
-   {
-    "id": "m3",
-    "hg": 1,
-    "ag": 3,
-    "round": 3,
-    "leg": 1,
-    "home": "p3",
-    "away": "p2"
-   },
-   {
-    "id": "m4",
-    "hg": 2,
-    "ag": 3,
-    "round": 4,
-    "leg": 2,
-    "home": "p2",
-    "away": "p1"
-   },
-   {
-    "id": "m5",
-    "hg": 4,
-    "ag": 3,
-    "round": 5,
-    "leg": 2,
-    "home": "p3",
-    "away": "p1"
-   },
-   {
-    "id": "m6",
-    "hg": 4,
-    "ag": 5,
-    "round": 6,
-    "leg": 2,
-    "home": "p2",
-    "away": "p3"
-   }
-  ],
-  "startedAt": "2027-01-01T16:50:32.587Z"
- },
+ "current": null,
  "archive": [
   {
    "id": "tyo1weikw70",
@@ -257,7 +176,90 @@
    ],
    "startedAt": "2026-12-19T22:40:04.091Z",
    "endedAt": "2026-12-20T00:28:11.883Z"
+  },
+  {
+   "id": "tqkgk5ibnok",
+   "name": "Turnuva 2",
+   "players": [
+    {
+     "pid": "p1",
+     "team": "Shakhtar Donetsk"
+    },
+    {
+     "pid": "p2",
+     "team": "Olympiacos"
+    },
+    {
+     "pid": "p3",
+     "team": "Bodø/Glimt"
+    }
+   ],
+   "matches": [
+    {
+     "id": "m1",
+     "hg": 2,
+     "ag": 6,
+     "round": 1,
+     "leg": 1,
+     "home": "p1",
+     "away": "p2",
+     "events": [
+      {
+       "side": "home",
+       "type": "red",
+       "player": "Tobias"
+      }
+     ]
+    },
+    {
+     "id": "m2",
+     "hg": 5,
+     "ag": 5,
+     "round": 2,
+     "leg": 1,
+     "home": "p1",
+     "away": "p3"
+    },
+    {
+     "id": "m3",
+     "hg": 1,
+     "ag": 3,
+     "round": 3,
+     "leg": 1,
+     "home": "p3",
+     "away": "p2"
+    },
+    {
+     "id": "m4",
+     "hg": 2,
+     "ag": 3,
+     "round": 4,
+     "leg": 2,
+     "home": "p2",
+     "away": "p1"
+    },
+    {
+     "id": "m5",
+     "hg": 4,
+     "ag": 3,
+     "round": 5,
+     "leg": 2,
+     "home": "p3",
+     "away": "p1"
+    },
+    {
+     "id": "m6",
+     "hg": 4,
+     "ag": 5,
+     "round": 6,
+     "leg": 2,
+     "home": "p2",
+     "away": "p3"
+    }
+   ],
+   "startedAt": "2027-01-01T16:50:32.587Z",
+   "endedAt": "2027-01-01T18:37:39.973Z"
   }
  ],
- "updatedAt": "2027-01-01T18:36:19.207Z"
+ "updatedAt": "2027-01-01T18:37:39.973Z"
 }
