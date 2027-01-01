@@ -98,15 +98,15 @@
   "players": [
    {
     "pid": "p1",
-    "team": "Inter"
+    "team": "FC Barcelona"
    },
    {
     "pid": "p2",
-    "team": "Torreense"
+    "team": "Levski Sofya"
    },
    {
     "pid": "p3",
-    "team": "Beşiktaş"
+    "team": "Lyon"
    }
   ],
   "matches": [],
@@ -197,5 +197,5 @@
    "endedAt": "2026-12-20T00:28:11.883Z"
   }
  ],
- "updatedAt": "2027-01-01T16:42:04.350Z"
+ "updatedAt": "2027-01-01T16:42:06.884Z"
 }
